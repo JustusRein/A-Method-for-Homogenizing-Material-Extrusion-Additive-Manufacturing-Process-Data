@@ -1,0 +1,192 @@
+{
+  "template_id": "_base_orcaslicer",
+  "abstract": true,
+  "description": "Shared tag mapping for G-code and sliced 3MF files written by OrcaSlicer / Bambu Studio. Note the different tag names compared with PrusaSlicer (e.g. nozzle_temperature vs. temperature, sparse_infill_density vs. fill_density, wall_loops vs. perimeters).",
+  "version": "1.0",
+  "match": {
+    "gcode": {
+      "slicer": [
+        "OrcaSlicer",
+        "BambuStudio"
+      ]
+    },
+    "3mf": {
+      "slicer": [
+        "OrcaSlicer",
+        "BambuStudio"
+      ]
+    }
+  },
+  "mappings": {
+    "gcode": {
+      "slicer": "slicer.name",
+      "slicer_version": "slicer.version",
+      "slicing_date": "slicer.slicing_date",
+      "printer_model": "machine.model",
+      "printer_settings_id": "machine.profile",
+      "nozzle_diameter": {
+        "target": "machine.nozzle_diameter",
+        "unit": "mm"
+      },
+      "nozzle_type": "machine.nozzle_type",
+      "gcode_flavor": "machine.gcode_flavor",
+      "printable_height": {
+        "target": "machine.max_print_height",
+        "unit": "mm"
+      },
+      "printable_area": "machine.bed_shape",
+      "filament_type": {
+        "target": "material.type",
+        "transform": "first"
+      },
+      "filament_settings_id": {
+        "target": "material.profile",
+        "transform": "first"
+      },
+      "filament_diameter": {
+        "target": "material.diameter",
+        "unit": "mm"
+      },
+      "filament_density": {
+        "target": "material.density",
+        "unit": "g/cm3"
+      },
+      "filament_cost": "material.cost_per_kg",
+      "filament_colour": {
+        "target": "material.color",
+        "transform": "first"
+      },
+      "print_settings_id": "process.profile",
+      "layer_height": {
+        "target": "process.layer_height",
+        "unit": "mm"
+      },
+      "initial_layer_print_height": {
+        "target": "process.first_layer_height",
+        "unit": "mm"
+      },
+      "sparse_infill_density": {
+        "target": "process.infill_density",
+        "unit": "%"
+      },
+      "sparse_infill_pattern": "process.infill_pattern",
+      "wall_loops": "process.perimeters",
+      "top_shell_layers": "process.top_layers",
+      "bottom_shell_layers": "process.bottom_layers",
+      "nozzle_temperature": {
+        "target": "process.nozzle_temperature",
+        "unit": "degC"
+      },
+      "nozzle_temperature_initial_layer": {
+        "target": "process.nozzle_temperature_first_layer",
+        "unit": "degC"
+      },
+      "bed_temperature_current_plate": {
+        "target": "process.bed_temperature",
+        "unit": "degC",
+        "_comment": "derived by the extractor from curr_bed_type (cool/eng/hot/textured_plate_temp)"
+      },
+      "bed_temperature_current_plate_initial_layer": {
+        "target": "process.bed_temperature_first_layer",
+        "unit": "degC"
+      },
+      "first_layer_bed_temperature": {
+        "target": "process.bed_temperature_first_layer",
+        "unit": "degC"
+      },
+      "outer_wall_speed": {
+        "target": "process.outer_wall_speed",
+        "unit": "mm/s"
+      },
+      "inner_wall_speed": {
+        "target": "process.perimeter_speed",
+        "unit": "mm/s"
+      },
+      "travel_speed": {
+        "target": "process.travel_speed",
+        "unit": "mm/s"
+      },
+      "retraction_length": {
+        "target": "process.retraction_length",
+        "unit": "mm"
+      },
+      "enable_support": {
+        "target": "process.support_enabled",
+        "transform": "bool"
+      },
+      "brim_width": {
+        "target": "process.brim_width",
+        "unit": "mm"
+      },
+      "seam_position": "process.seam_position",
+      "curr_bed_type": "process.bed_type",
+      "total estimated time": {
+        "target": "job.estimated_print_duration",
+        "transform": "duration"
+      },
+      "filament used [mm]": {
+        "target": "job.filament_used_length",
+        "unit": "mm"
+      },
+      "total filament length [mm]": {
+        "target": "job.filament_used_length",
+        "unit": "mm"
+      },
+      "filament used [cm3]": {
+        "target": "job.filament_used_volume",
+        "unit": "cm3"
+      },
+      "filament used [g]": {
+        "target": "job.filament_used_mass",
+        "unit": "g"
+      },
+      "total filament weight [g]": {
+        "target": "job.filament_used_mass",
+        "unit": "g"
+      },
+      "total filament cost": "job.filament_cost",
+      "total layer number": "job.layer_count",
+      "max_z_height": {
+        "target": "job.max_z",
+        "unit": "mm"
+      }
+    },
+    "3mf": {
+      "printer_model": "machine.model",
+      "printer_settings_id": "machine.profile",
+      "nozzle_diameter": {
+        "target": "machine.nozzle_diameter",
+        "unit": "mm"
+      },
+      "filament_type": {
+        "target": "material.type",
+        "transform": "first"
+      },
+      "layer_height": {
+        "target": "process.layer_height",
+        "unit": "mm"
+      },
+      "sparse_infill_density": {
+        "target": "process.infill_density",
+        "unit": "%"
+      },
+      "nozzle_temperature": {
+        "target": "process.nozzle_temperature",
+        "unit": "degC"
+      },
+      "triangle_count": "cad.triangle_count",
+      "bbox_size_x": {
+        "target": "cad.bbox_size_x",
+        "unit": "mm"
+      },
+      "bbox_size_y": {
+        "target": "cad.bbox_size_y",
+        "unit": "mm"
+      },
+      "bbox_size_z": {
+        "target": "cad.bbox_size_z",
+        "unit": "mm"
+      }
+    }
+  }
+}

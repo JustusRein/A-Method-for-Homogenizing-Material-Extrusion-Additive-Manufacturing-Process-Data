@@ -1,0 +1,28 @@
+{
+  "template_id": "generic_files",
+  "description": "Asset independent fallback mapping for file types whose tags do not depend on the machine (STL meshes, images, generic tables).",
+  "version": "1.0",
+  "asset": {"asset_type": "generic"},
+  "match": {"stl": {}, "image": {}, "timeseries": {}},
+  "priority": -1,
+  "machine_config": {"offsets": {}, "calibration": {}},
+  "mappings": {
+    "stl": {
+      "triangle_count":  "cad.triangle_count",
+      "bbox_size_x":     {"target": "cad.bbox_size_x", "unit": "mm"},
+      "bbox_size_y":     {"target": "cad.bbox_size_y", "unit": "mm"},
+      "bbox_size_z":     {"target": "cad.bbox_size_z", "unit": "mm"},
+      "mesh_volume_mm3": {"target": "cad.volume", "unit": "mm3"}
+    },
+    "image": {
+      "image_width":  "image.width",
+      "image_height": "image.height",
+      "image_format": "image.format",
+      "frame_index":  "image.frame_index",
+      "exif/Model":   "image.camera_model"
+    },
+    "timeseries": {
+      "__time__": {"source": ["time", "timestamp", "Time", "Timestamp"], "unit": "auto"}
+    }
+  }
+}

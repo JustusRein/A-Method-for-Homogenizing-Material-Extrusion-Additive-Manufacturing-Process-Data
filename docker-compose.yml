@@ -1,0 +1,87 @@
+# MEX AM process data homogenization: MongoDB + ingestion pipeline + REST API + web UI
+#
+#   docker compose up -d            start everything (example data is ingested once)
+#   http://localhost:8501           web UI (Streamlit)
+#   http://localhost:8000/docs      REST API (FastAPI / OpenAPI)
+#   docker compose run --rm cli ingest /input --machine mk4-01 --job my-job
+#   docker compose run --rm -T cli export --format csv > metadata.csv
+#
+# Settings can be overridden in a .env file (see .env.example).
+
+name: mexdata
+
+x-app: &app
+  image: ${MEXDATA_IMAGE:-mexdata:latest}
+  build:
+    context: .
+    dockerfile: docker/Dockerfile
+  environment:
+    MONGODB_URI: mongodb://mongo:27017
+    MEXDATA_DB: ${MEXDATA_DB:-mex_am}
+    MEXDATA_TIMESERIES_STEP_S: ${MEXDATA_TIMESERIES_STEP_S:-1.0}
+  volumes:
+    # custom / adapted asset dictionary templates without rebuilding the image
+    - ./templates:/app/templates:ro
+  depends_on:
+    mongo:
+      condition: service_healthy
+  restart: unless-stopped
+
+services:
+  mongo:
+    # MongoDB >= 5 needs AVX (x86-64) or ARMv8.2-A (arm64, e.g. Raspberry Pi 5). For older CPUs
+    # (e.g. Raspberry Pi 4, pre-2011 x86) set MONGO_IMAGE=mongo:4.4 in .env.
+    image: ${MONGO_IMAGE:-mongo:7.0}
+    command: ["--bind_ip_all", "--wiredTigerCacheSizeGB", "${MONGO_CACHE_GB:-0.5}"]
+    volumes:
+      - mongo-data:/data/db
+    ports:
+      - "${MONGO_PORT:-27017}:27017"
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand(\"ping\").ok' || mongo --quiet --eval 'db.adminCommand(\"ping\").ok'"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  # one-shot: indexes, template validation, example plant/machines/data
+  init:
+    <<: *app
+    command: ["sh", "-c", "mexdata init && if [ \"${MEXDATA_DEMO:-1}\" = \"1\" ]; then mexdata demo --data-dir /app/data --skip-if-present; fi"]
+    restart: "no"
+
+  api:
+    <<: *app
+    command: ["uvicorn", "mexdata.api:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "${API_PORT:-8000}:8000"
+    depends_on:
+      mongo:
+        condition: service_healthy
+      init:
+        condition: service_completed_successfully
+
+  ui:
+    <<: *app
+    command: ["streamlit", "run", "mexdata/ui.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true", "--browser.gatherUsageStats=false", "--server.maxUploadSize=2000"]
+    ports:
+      - "${UI_PORT:-8501}:8501"
+    depends_on:
+      mongo:
+        condition: service_healthy
+      init:
+        condition: service_completed_successfully
+
+  # ad-hoc CLI: docker compose run --rm cli <command>; ./input is mounted at /input
+  cli:
+    <<: *app
+    entrypoint: ["mexdata"]
+    command: ["--help"]
+    volumes:
+      - ./templates:/app/templates:ro
+      - ${MEXDATA_INPUT_DIR:-./input}:/input:ro
+    profiles: ["cli"]
+    restart: "no"
+
+volumes:
+  mongo-data:

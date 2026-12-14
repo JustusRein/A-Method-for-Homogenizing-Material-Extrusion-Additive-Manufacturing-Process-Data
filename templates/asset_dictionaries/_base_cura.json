@@ -1,0 +1,27 @@
+{
+  "template_id": "_base_cura",
+  "abstract": true,
+  "description": "Shared tag mapping for G-code written by UltiMaker Cura (';KEY:value' header). Cura writes far fewer process parameters into the G-code header than PrusaSlicer/OrcaSlicer; the remaining parameters are only available in the serialized ;SETTING_3 block or the .3mf project.",
+  "version": "1.0",
+  "match": {
+    "gcode": {"slicer": ["Cura"]}
+  },
+  "mappings": {
+    "gcode": {
+      "slicer":                 "slicer.name",
+      "slicer_version":         "slicer.version",
+      "TARGET_MACHINE.NAME":    "machine.model",
+      "FLAVOR":                 "machine.gcode_flavor",
+      "Layer height":           {"target": "process.layer_height", "unit": "mm"},
+      "TIME":                   {"target": "job.estimated_print_duration", "unit": "s"},
+      "Filament used":          {"target": "job.filament_used_length", "unit": "m"},
+      "LAYER_COUNT":            "job.layer_count",
+      "MAXZ":                   {"target": "job.max_z", "unit": "mm"},
+      "PRINT.SIZE.MAX.Z":       {"target": "job.max_z", "unit": "mm"},
+      "EXTRUDER_TRAIN.0.NOZZLE.DIAMETER": {"target": "machine.nozzle_diameter", "unit": "mm"},
+      "EXTRUDER_TRAIN.0.INITIAL_TEMPERATURE": {"target": "process.nozzle_temperature_first_layer", "unit": "degC"},
+      "BUILD_PLATE.INITIAL_TEMPERATURE": {"target": "process.bed_temperature_first_layer", "unit": "degC"},
+      "EXTRUDER_TRAIN.0.MATERIAL.GUID": "material.profile"
+    }
+  }
+}

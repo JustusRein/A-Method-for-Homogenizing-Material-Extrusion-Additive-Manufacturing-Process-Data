@@ -1,0 +1,105 @@
+{
+  "template_id": "bambu_lab_x1c",
+  "extends": "_base_orcaslicer",
+  "description": "Bambu Lab X1 Carbon (enclosed CoreXY, lidar, chamber temperature sensor), sliced with Bambu Studio or OrcaSlicer. Included because the repository's example data contains a Bambu Studio project (AI2SB logo v0.gcode.3mf) sliced for this machine.",
+  "version": "1.0",
+  "asset": {
+    "asset_type": "MEX machine",
+    "manufacturer": "Bambu Lab",
+    "model": "Bambu Lab X1 Carbon",
+    "firmware": "Bambu Lab firmware",
+    "kinematics": "CoreXY (enclosed)",
+    "build_volume_mm": [
+      256,
+      256,
+      256
+    ],
+    "default_nozzle_diameter_mm": 0.4,
+    "internal_sensors": [
+      "hotend thermistor",
+      "bed thermistor",
+      "chamber thermistor",
+      "micro lidar",
+      "AI camera",
+      "filament runout sensor"
+    ],
+    "monitoring_interface": "MQTT (LAN mode) / Bambu Cloud"
+  },
+  "match": {
+    "gcode": {
+      "printer_model": [
+        "Bambu Lab X1 Carbon",
+        "Bambu Lab X1",
+        "Bambu Lab X1E"
+      ]
+    },
+    "3mf": {
+      "printer_model": [
+        "Bambu Lab X1 Carbon",
+        "Bambu Lab X1",
+        "Bambu Lab X1E"
+      ]
+    },
+    "timeseries": {
+      "columns_include": [
+        "nozzle_temper",
+        "chamber_temper"
+      ]
+    }
+  },
+  "machine_config": {
+    "_comment": "Systematic offsets and calibration functions of this machine type; override per machine instance.",
+    "offsets": {
+      "z_offset_mm": 0.0
+    },
+    "calibration": {
+      "sensor.nozzle_temperature": {
+        "scale": 1.0,
+        "offset": 0.0
+      },
+      "sensor.bed_temperature": {
+        "scale": 1.0,
+        "offset": 0.0
+      },
+      "sensor.chamber_temperature": {
+        "scale": 1.0,
+        "offset": 0.0
+      }
+    }
+  },
+  "mappings": {
+    "timeseries": {
+      "__time__": {
+        "source": [
+          "time",
+          "timestamp"
+        ],
+        "unit": "epoch_s"
+      },
+      "nozzle_temper": {
+        "target": "sensor.nozzle_temperature",
+        "unit": "degC"
+      },
+      "nozzle_target_temper": {
+        "target": "sensor.nozzle_temperature_target",
+        "unit": "degC"
+      },
+      "bed_temper": {
+        "target": "sensor.bed_temperature",
+        "unit": "degC"
+      },
+      "bed_target_temper": {
+        "target": "sensor.bed_temperature_target",
+        "unit": "degC"
+      },
+      "chamber_temper": {
+        "target": "sensor.chamber_temperature",
+        "unit": "degC"
+      },
+      "spd_mag": {
+        "target": "sensor.print_speed_factor",
+        "unit": "%"
+      }
+    }
+  }
+}
