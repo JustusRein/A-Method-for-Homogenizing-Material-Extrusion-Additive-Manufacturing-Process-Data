@@ -64,7 +64,9 @@ docker compose down        # stop (add -v to delete the database volume)
 * Images are multi-arch (`linux/amd64`, `linux/arm64`): Intel/AMD PCs and servers, Apple Silicon,
   AWS Graviton, Raspberry Pi 5 (64-bit OS). No GPU and no compiler needed.
 * MongoDB 5+ needs a CPU with AVX (x86-64) or ARMv8.2-A (arm64). On older hardware (e.g.
-  Raspberry Pi 4, x86 CPUs before ~2011) put `MONGO_IMAGE=mongo:4.4` into `.env`.
+  Raspberry Pi 4, x86 CPUs before ~2011) put `MONGO_IMAGE=mongo:4.4` into `.env`. The
+  stack is tested with both versions. A database volume cannot be moved to an older MongoDB
+  version: after switching the image run `docker compose down -v` (deletes the data) once.
 * MongoDB's cache is limited to 0.5 GB by default (`MONGO_CACHE_GB`), so the stack runs with
   about 1 GB RAM.
 * Behind a TLS-intercepting proxy, build with
