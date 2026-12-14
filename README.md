@@ -24,14 +24,18 @@ docker compose up -d --build
 
 | Service | URL / purpose |
 |---|---|
-| `ui`    | <http://localhost:8501> web interface: ingest, browse datasets, machines and calibration, dictionaries, export |
+| `ui`    | <http://localhost:8501> web interface: ingest, datasets (incl. images with labelled defects), jobs and process steps, plant and machines, twins and ontology, dictionaries, export |
 | `api`   | <http://localhost:8000/docs> REST API (OpenAPI) |
-| `mongo` | MongoDB 7 (`localhost:27017`, data in the `mongo-data` volume) |
+| `mongo` | MongoDB 7 (published on `127.0.0.1:27017` only, data in the `mongo-data` volume) |
 | `init`  | one-shot: indexes, template validation and, on first start, the example plant, printers and data |
 
-On first start the example data in `data/` is ingested (about 260 files: G-code and binary G-code from PrusaSlicer,
-OrcaSlicer and Bambu Studio, 3MF, STL, 240 Octolapse layer images, Octolapse metadata and two
-synthetic telemetry files). Set `MEXDATA_DEMO=0` in `.env` to start with an empty database.
+On first start an example plant is created (plant, MEX process with environment and filaments,
+five printers with firmware versions and internal sensors, digital twins with simulation models) and
+the example data in `data/` is ingested (about 280 files: a production plan, G-code and binary
+G-code from PrusaSlicer, OrcaSlicer and Bambu Studio, 3MF, STL, 240 Octolapse layer images,
+Octolapse metadata, two synthetic telemetry files and the in-situ image comparison example in
+`data/example_inspection/`). Afterwards the step metadata files and the process documentation of
+every job are generated. Set `MEXDATA_DEMO=0` in `.env` to start with an empty database.
 
 Command line (the host folder `./input` is mounted at `/input`):
 
@@ -41,6 +45,16 @@ docker compose run --rm cli register-machine mk4-02 --template prusa_mk4
 docker compose run --rm cli ingest /input --machine mk4-02 --job job-42 -v
 docker compose run --rm -T cli export --format csv > metadata.csv     # ML-ready metadata
 docker compose run --rm -T cli export --format zip > dataset.zip      # metadata + standardized files
+docker compose run --rm cli ingest /input/report.pdf --job job-42 --data-type measurement_protocol
+docker compose run --rm cli process-model                               # process steps / data types (Fig. 1)
+docker compose run --rm cli steps job-42                                # step metadata files of a job
+docker compose run --rm cli document job-42                             # process documentation (step 8)
+docker compose run --rm cli job job-42 --end-state COMPLETED            # job result -> print success
+docker compose run --rm cli twin machine mk4-02                         # digital machine twin (Fig. 2)
+docker compose run --rm cli maintenance mk4-02 "firmware update" --firmware 6.3.0
+docker compose run --rm cli ontology --validate                         # multiplicities of Fig. 2
+docker compose run --rm -T cli ontology --format turtle > plant.ttl     # plant ontology (RDF)
+docker compose run --rm cli verify                                      # consistency checks
 docker compose run --rm cli stats
 docker compose down        # stop (add -v to delete the database volume)
 ```
@@ -62,17 +76,29 @@ All settings are listed in [`.env.example`](.env.example).
 
 | Paper | Implementation |
 |---|---|
-| Fig. 1, data types per process step | `mexdata/extractors/` categorizes files by type (`categorize`) |
-| 6.1 unified information model: plant, process, machine, AM job; machine configuration metadata with offsets / calibration functions | `mexdata/model.py`, collections `plants`, `processes`, `machines`, `jobs`; `machine_config` in templates and instance dictionaries |
+| Fig. 1, process steps, activities of the digital / physical process twin, data types and formats | `templates/process_model.json`, `mexdata/process_model.py`: every dataset gets `classification` (data type, activity, twin, process step) and `data_types`; inferred from format, name and content or set with `--data-type` |
+| Fig. 1 step 3, production scheduling | a production plan (CSV / Excel with job ids) creates scheduled jobs (`mexdata/steps.py`, `data/example_production_plan/`) |
+| Fig. 1 / Fig. 3, standardized metadata file per process step | `mexdata steps <job>`: one JSON file per process step of a job (collection `step_metadata` + GridFS, schema `mexdata.step_metadata`) |
+| Fig. 1 step 8, process documentation | `mexdata document <job>`: job, machine state, material, environment, steps, inspection results, print success; stored as dataset of the job |
+| Fig. 2, system information model (physical / digital twins on plant, process and machine level, twin databases, simulation models, internal and external sensors, environment, filaments, AM jobs, CAD models, process parameters) | `templates/information_model.json` (classes, associations, multiplicities), `mexdata/model.py` (collections `plants`, `processes`, `machines`, `sensors`, `environments`, `filaments`, `digital_twins`, `simulation_models`, `jobs`); datasets carry `plant_id` / `process_id` / `machine_id` (= twin databases) |
+| 5, manufacturing plant ontology | `mexdata/information_model.py`: graph of all asset instances, RDF/Turtle export, multiplicity check (`mexdata ontology`, `GET /ontology`, `/ontology.ttl`, `/ontology/validate`) |
+| 6.1 unified information model: plant, process, machine, AM job; machine configuration metadata with offsets / calibration functions, maintenance | `mexdata/model.py`; `machine_config` in templates and instance dictionaries, linear or polynomial calibration functions; maintenance log and firmware version, copied into every dataset's metadata (`machine.firmware`, `machine.last_maintenance`) for cross-model coherence |
 | 5 / 6.2 asset dictionary with cross-process metadata tags | `templates/asset_dictionaries/*.json`, `mexdata/dictionaries.py` |
 | 7 "derived from asset-specific templates" | `register_machine` derives an instance dictionary (collection `asset_dictionaries`) from a template |
 | 6.2 / Fig. 3 original file, standardized file (optional), compact metadata file | `mexdata/pipeline.py`: GridFS `original` + `standardized` files, `datasets` documents (`metadata` = compact, `homogenized` = all tags) |
 | 6.2 metadata homogenized on demand | `mexdata rehomogenize` re-applies the current dictionaries to stored originals |
-| 6.3 unified buffer, file-type specific processing scripts (STL/3MF, logs, G-code, sensor streams, images) | collection `buffer`; `extractors/gcode.py`, `threemf.py`, `cad.py`, `machine_log.py`, `timeseries.py`, `image.py`, `config.py` |
+| 6.3 unified buffer, file-type specific processing scripts (STL/3MF, logs, G-code, sensor streams, images, documents, scans) | collection `buffer`; `extractors/gcode.py`, `threemf.py`, `cad.py`, `machine_log.py`, `timeseries.py`, `image.py`, `config.py`, `document.py` (PDF/DOCX/XLSX/PPTX), `scan.py` (PLY/OBJ/XYZ/DICOM), `video.py`, `annotation.py` |
+| 4, modular pipelines / plug-ins | `MEXDATA_PLUGINS=my.module` imports modules that call `mexdata.extractors.register_extractor()` |
 | 6.3 G-code metadata: printer type, print duration, filament type, filament consumption | `compact` tags in `vocabulary.json` (`machine.model`, `job.estimated_print_duration`, `material.type`, `job.filament_used_*`, ...) |
 | 6.4 image use case (Octolapse layer images) | `octolapse_snapshots` template: images, snapshot metadata, `timelapse_info.json` |
+| 6.4 in-situ image comparison (layer image vs. reference rendered from G-code with Blender), image labels: error type, error position, print success, camera position | `mexdata/annotations.py`, template `geomqa_layer_inspection`: detector output, capture records, camera poses, camera profiles and reviewed labels are linked to the images (collection `annotations`) and become `image.defects` (type + bounding box + confidence), `image.defect_classes`, `image.print_success`, `image.camera_position_x/y/z`, `image.layer_index`, ...; defect names are harmonized (`defect_types` in the vocabulary); a camera profile registers the camera as external sensor. The comparison itself is not part of this repository, see `data/example_inspection/README.md` |
+| 6.3 / 7 verification: syntactic and structural consistency checks of the data exchange format | `mexdata/verify.py`, JSON Schemas in `mexdata/schemas/` and the schema generated from the vocabulary; every dataset gets `verification` at ingestion (metadata, standardized G-code header, unified CSV time axis, standardized JSON, annotation schemas); `mexdata verify`, `POST /verify` |
 | 6.4 time series in a standardized CSV with defined time steps and units | `homogenize_table`: unified CSV with harmonized labels, SI-style units, calibration and a common time step (`MEXDATA_TIMESERIES_STEP_S`) |
-| 4 export of ML-ready datasets (JSON / CSV) | `mexdata/export.py`, `mexdata export`, `GET /export` |
+| 4 export of ML-ready datasets (JSON / CSV) | `mexdata/export.py`, `mexdata export`, `GET /export` (filters: machine, job, model, material, data type, process step, defect); the ZIP bundle adds `units.json`, the metadata JSON Schema and the step metadata files |
+
+`mexdata ontology --validate` reports where stored data does not satisfy Fig. 2. With the example
+data it lists the jobs for which only G-code (no CAD file) and the inspection job for which only
+images (no G-code) exist; these are gaps of the example data, not of the model.
 
 ## Asset dictionaries
 
@@ -101,7 +127,8 @@ Values are converted to the vocabulary unit (`"1h 43m 10s"` becomes `6190` s, `1
 | `bambu_lab_x1c` | Bambu Lab X1 Carbon | + MQTT telemetry incl. chamber temperature |
 | `_base_cura`, `generic_cura_marlin` | any Marlin printer sliced with UltiMaker Cura | starting point for further machines |
 | `octolapse_snapshots` | OctoPrint plugin Octolapse | layer images, snapshot metadata, job start/end/state |
-| `generic_files` | machine independent | STL, images, generic tables |
+| `generic_files` | machine independent | STL, images, generic tables, documents, scans, videos, logs |
+| `geomqa_layer_inspection` | in-situ image comparison (digital twin service) | detector output, captures, camera poses / profiles, image labels; maps detector class names onto the harmonized defect types |
 
 The paper does not name specific printer models; the templates cover the printers that appear in
 the example data of this repository (MK3S, MK4, CORE One, Bambu Lab A1 and X1 Carbon) plus a
@@ -111,7 +138,8 @@ generic Cura/Marlin template. The telemetry column names follow the respective i
 **Adding a machine type:** copy a template, set `template_id`, `asset` and `match`, add or override
 mappings, then run `mexdata templates --validate`. The compose file mounts `./templates` into the
 containers, so no rebuild is needed. **Calibrating one machine:** set
-`machine_config.calibration` (`{"sensor.nozzle_temperature": {"scale": 1.0, "offset": -1.5}}`) in
+`machine_config.calibration` (`{"sensor.nozzle_temperature": {"scale": 1.0, "offset": -1.5}}` or a
+polynomial `{"sensor.bed_temperature": {"poly": [c0, c1, c2]}}`) in
 the UI or via `register-machine --overrides file.json`, then run `mexdata rehomogenize --machine <id>`.
 
 ## Development without Docker
@@ -132,7 +160,9 @@ Python 3.10 or newer. `requirements.txt` holds the tested, pinned versions.
 
 * `mexdata/` Python package (pipeline, extractors, dictionaries, information model, API, UI, CLI)
 * `templates/asset_dictionaries/` harmonized vocabulary and asset dictionary templates
-* `data/` example data (`example_timeseries/` is synthetic)
+* `templates/process_model.json`, `templates/information_model.json` process model (Fig. 1) and system information model (Fig. 2)
+* `mexdata/schemas/` JSON Schemas of the exchange formats (`mexdata schema <name>`)
+* `data/` example data (`example_timeseries/` is synthetic; `example_inspection/` see its README)
 * `docker/`, `docker-compose.yml`, `.env.example` deployment
 * `tests/` unit tests
 * `legacy/` the original prototype (Streamlit pages, REST PoC, scripts) kept for reference

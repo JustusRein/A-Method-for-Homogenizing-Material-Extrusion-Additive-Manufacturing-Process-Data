@@ -17,6 +17,8 @@ dependencies = [
     "pillow>=10",
     "h5py>=3.10",
     "python-calamine>=0.2",
+    "jsonschema>=4.18",
+    "pypdf>=4",
 ]
 
 [project.optional-dependencies]
@@ -30,6 +32,9 @@ mexdata = "mexdata.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["mexdata*"]
+
+[tool.setuptools.package-data]
+mexdata = ["schemas/*.schema.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

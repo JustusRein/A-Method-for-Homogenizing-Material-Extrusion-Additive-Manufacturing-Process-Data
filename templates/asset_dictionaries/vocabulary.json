@@ -326,6 +326,12 @@
       "compact": true,
       "description": "Camera model (EXIF)"
     },
+    "plan.job_count": {"unit": null, "type": "number", "compact": true, "description": "Number of jobs scheduled by a production plan"},
+    "plan.job_id": {"unit": null, "type": "string", "compact": false, "description": "Production plan column: job id"},
+    "plan.machine_id": {"unit": null, "type": "string", "compact": false, "description": "Production plan column: machine the job is planned on"},
+    "plan.scheduled_start": {"unit": null, "type": "string", "compact": false, "description": "Production plan column: scheduled start (ISO 8601, UTC)"},
+    "plan.quantity": {"unit": null, "type": "number", "compact": false, "description": "Production plan column: number of parts"},
+    "plan.description": {"unit": null, "type": "string", "compact": false, "description": "Production plan column: part / order description"},
     "timeseries.row_count": {
       "unit": null,
       "type": "number",
@@ -487,6 +493,320 @@
       "type": "string",
       "compact": false,
       "description": "Name of the executed G-code file"
+    },
+    "machine.id": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Machine (asset instance) id"
+    },
+    "machine.manufacturer": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Machine manufacturer"
+    },
+    "machine.firmware": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Firmware / firmware version of the machine instance"
+    },
+    "machine.last_maintenance": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Date of the last maintenance of the machine before the dataset was recorded (ISO 8601)"
+    },
+    "job.print_success": {
+      "unit": null,
+      "type": "boolean",
+      "compact": true,
+      "description": "Print job finished successfully (end state COMPLETED and no rejecting inspection)"
+    },
+    "image.role": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "observation (camera), reference (rendered from G-code), annotated (detector overlay), part photo"
+    },
+    "image.layer_index": {
+      "unit": null,
+      "type": "number",
+      "compact": true,
+      "description": "Zero-based layer index the image belongs to"
+    },
+    "image.z_height": {
+      "unit": "mm",
+      "type": "number",
+      "compact": true,
+      "description": "Z height of the layer at capture"
+    },
+    "image.captured_at": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Capture timestamp (ISO 8601, UTC)"
+    },
+    "image.camera_id": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Camera (external physical sensor) id"
+    },
+    "image.camera_position_x": {
+      "unit": "mm",
+      "type": "number",
+      "compact": true,
+      "description": "Camera position in the build plate frame, X"
+    },
+    "image.camera_position_y": {
+      "unit": "mm",
+      "type": "number",
+      "compact": true,
+      "description": "Camera position in the build plate frame, Y"
+    },
+    "image.camera_position_z": {
+      "unit": "mm",
+      "type": "number",
+      "compact": true,
+      "description": "Camera position in the build plate frame, Z"
+    },
+    "image.camera_pose_status": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Status of the camera pose estimation (accepted / rejected)"
+    },
+    "image.reference_image": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "File name of the rendered reference image used for comparison"
+    },
+    "image.defect": {
+      "unit": null,
+      "type": "boolean",
+      "compact": true,
+      "description": "At least one defect detected / labelled in the image"
+    },
+    "image.defects": {"unit": null, "type": "list", "compact": true, "description": "Defects of the image: harmonized type, position as bounding box [x1, y1, x2, y2] in px of the original image, confidence, source (model / manual)"},
+    "image.defect_classes": {
+      "unit": null,
+      "type": "list",
+      "compact": true,
+      "description": "Harmonized defect types present in the image"
+    },
+    "image.defect_count": {
+      "unit": null,
+      "type": "number",
+      "compact": true,
+      "description": "Number of detected / labelled defects"
+    },
+    "image.max_defect_confidence": {
+      "unit": "fraction",
+      "type": "number",
+      "compact": true,
+      "description": "Highest detection confidence"
+    },
+    "image.print_success": {
+      "unit": null,
+      "type": "boolean",
+      "compact": true,
+      "description": "The print job the image belongs to finished successfully"
+    },
+    "annotation.type": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Annotation file type (detections, capture, camera_pose, camera_profile, image_label)"
+    },
+    "annotation.entry_count": {
+      "unit": null,
+      "type": "number",
+      "compact": true,
+      "description": "Number of annotated images in the file"
+    },
+    "camera.model": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Camera model"
+    },
+    "camera.serial": {
+      "unit": null,
+      "type": "string",
+      "compact": false,
+      "description": "Camera serial number"
+    },
+    "camera.width": {
+      "unit": "px",
+      "type": "number",
+      "compact": true,
+      "description": "Calibrated image width"
+    },
+    "camera.height": {
+      "unit": "px",
+      "type": "number",
+      "compact": true,
+      "description": "Calibrated image height"
+    },
+    "camera.distortion_model": {
+      "unit": null,
+      "type": "string",
+      "compact": false,
+      "description": "Distortion model of the intrinsic calibration"
+    },
+    "document.format": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Document format (pdf, docx, xlsx, pptx)"
+    },
+    "document.title": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Document title"
+    },
+    "document.author": {
+      "unit": null,
+      "type": "string",
+      "compact": false,
+      "description": "Document author"
+    },
+    "document.created": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Creation date (ISO 8601)"
+    },
+    "document.modified": {
+      "unit": null,
+      "type": "string",
+      "compact": false,
+      "description": "Last modification date (ISO 8601)"
+    },
+    "document.page_count": {
+      "unit": null,
+      "type": "number",
+      "compact": true,
+      "description": "Number of pages"
+    },
+    "document.word_count": {
+      "unit": null,
+      "type": "number",
+      "compact": false,
+      "description": "Number of words"
+    },
+    "document.slide_count": {
+      "unit": null,
+      "type": "number",
+      "compact": false,
+      "description": "Number of slides"
+    },
+    "document.sheet_count": {
+      "unit": null,
+      "type": "number",
+      "compact": false,
+      "description": "Number of worksheets"
+    },
+    "scan.point_count": {
+      "unit": null,
+      "type": "number",
+      "compact": true,
+      "description": "Number of points / vertices"
+    },
+    "scan.face_count": {
+      "unit": null,
+      "type": "number",
+      "compact": true,
+      "description": "Number of faces"
+    },
+    "scan.bbox_size_x": {
+      "unit": "mm",
+      "type": "number",
+      "compact": true,
+      "description": "Bounding box X"
+    },
+    "scan.bbox_size_y": {
+      "unit": "mm",
+      "type": "number",
+      "compact": true,
+      "description": "Bounding box Y"
+    },
+    "scan.bbox_size_z": {
+      "unit": "mm",
+      "type": "number",
+      "compact": true,
+      "description": "Bounding box Z"
+    },
+    "video.duration": {
+      "unit": "s",
+      "type": "number",
+      "compact": true,
+      "description": "Video duration"
+    },
+    "video.width": {
+      "unit": "px",
+      "type": "number",
+      "compact": true,
+      "description": "Video width"
+    },
+    "video.height": {
+      "unit": "px",
+      "type": "number",
+      "compact": true,
+      "description": "Video height"
+    },
+    "config.parameter_count": {
+      "unit": null,
+      "type": "number",
+      "compact": false,
+      "description": "Number of parameters in a configuration file"
+    },
+    "log.line_count": {
+      "unit": null,
+      "type": "number",
+      "compact": true,
+      "description": "Number of log lines"
+    },
+    "log.first_timestamp": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "First timestamp in the log"
+    },
+    "log.last_timestamp": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Last timestamp in the log"
+    },
+    "log.error_count": {
+      "unit": null,
+      "type": "number",
+      "compact": true,
+      "description": "Number of ERROR entries"
+    },
+    "log.warning_count": {
+      "unit": null,
+      "type": "number",
+      "compact": true,
+      "description": "Number of WARN entries"
     }
+  },
+  "defect_types": {
+    "under_extrusion": "Too little material deposited (gaps, thin walls)",
+    "over_extrusion": "Too much material deposited (blobs, rough surfaces)",
+    "stringing": "Thin strings of material between separate parts of the layer",
+    "ringing": "Ghosting / ripples after sharp corners caused by vibration",
+    "layer_shift": "Horizontal offset of layers against each other",
+    "warping": "Corners or edges lift from the build plate",
+    "spaghetti": "Detached print, extrusion into free air",
+    "crack": "Layer separation / delamination",
+    "blob": "Local material accumulation",
+    "missing_material": "Material missing compared with the reference",
+    "other": "Any other deviation"
   }
 }

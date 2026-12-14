@@ -42,4 +42,7 @@ jobs:
           for i in $(seq 1 30); do curl -sf localhost:8000/health && break; sleep 2; done
           curl -sf "localhost:8000/export?format=csv&category=gcode" | head -3
           docker compose run --rm -T cli stats
+          docker compose run --rm -T cli verify > verify.json || (cat verify.json; exit 1)
+          curl -sf localhost:8000/ontology.ttl | head -5
+          curl -sf "localhost:8000/datasets?defect=true&limit=1" | grep -q defect_classes
           docker compose down -v

@@ -1,0 +1,35 @@
+{
+  "schema": "mexdata.image_label",
+  "schema_version": "1.0",
+  "image": "observations/layer_00002.jpg",
+  "image_sha256": "c823971d2c6f2ec2487c6146f0da428c634fc2c9a66563050e56aa38a314cf29",
+  "job_id": "inspection-job-000",
+  "layer_index": 2,
+  "defects": [
+    {
+      "type": "stringing",
+      "bbox_xyxy": [
+        347.0,
+        192.1,
+        526.68,
+        375.17
+      ],
+      "source": "reviewed",
+      "confidence": 0.97
+    },
+    {
+      "type": "layer shift",
+      "bbox_xyxy": [
+        391.75,
+        75.9,
+        593.2,
+        239.6
+      ],
+      "source": "reviewed",
+      "confidence": 0.97
+    }
+  ],
+  "print_success": false,
+  "labelled_by": "example reviewer",
+  "labelled_at": "2026-11-17T09:00:00Z"
+}

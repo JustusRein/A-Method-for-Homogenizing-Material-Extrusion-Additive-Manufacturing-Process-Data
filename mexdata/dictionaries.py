@@ -16,6 +16,10 @@ Mapping entry syntax (per file category)::
     "source tag": {"target": "target.tag", "unit": "mm",        # source unit, converted to the
                    "transform": "duration|bool|first|epoch_to_iso"}  # vocabulary unit
 
+Calibration functions (``machine_config.calibration``) per target tag are either linear
+``{"scale": a, "offset": b}`` (y = a*x + b) or polynomial ``{"poly": [c0, c1, c2, ...]}``
+(y = c0 + c1*x + c2*x^2 + ...), e.g. from a thermistor calibration of the machine instance.
+
 Time-series mappings additionally support ``"__time__": {"source": [...], "unit": "epoch_s|epoch_ms|s|ms|iso|auto",
 "resample": true}``.
 """
@@ -38,6 +42,19 @@ from .config import get_settings
 from .util import convert_unit, first_number, parse_duration_s
 
 TIME_KEY = "__time__"
+
+
+def apply_calibration(x: Any, cal: dict[str, Any] | None) -> Any:
+    """Apply a calibration function to a scalar or a numpy / pandas array."""
+    if not cal:
+        return x
+    if "poly" in cal:
+        coeffs = [float(c) for c in cal["poly"]]
+        y = x * 0.0
+        for c in reversed(coeffs):  # Horner
+            y = y * x + c
+        return y
+    return x * float(cal.get("scale", 1.0)) + float(cal.get("offset", 0.0))
 
 
 # --------------------------------------------------------------------------- loading
@@ -97,6 +114,17 @@ def load_vocabulary(template_dir: Path | None = None) -> dict[str, Any]:
     return copy.deepcopy(_load_dir(str(template_dir or get_settings().template_dir))[0])
 
 
+def load_defect_types(template_dir: Path | None = None) -> dict[str, str]:
+    """Harmonized defect taxonomy of image labels (``defect_types`` in vocabulary.json)."""
+    root = Path(template_dir or get_settings().template_dir)
+    return dict(_load_json(str(root / "vocabulary.json")).get("defect_types", {}))
+
+
+@lru_cache(maxsize=8)
+def _load_json(path: str) -> dict[str, Any]:
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
 def load_templates(template_dir: Path | None = None, include_abstract: bool = False) -> dict[str, dict[str, Any]]:
     templates = _load_dir(str(template_dir or get_settings().template_dir))[1]
     # deep copy: callers may adapt a template (e.g. into an instance dictionary) without touching the cache
@@ -123,6 +151,32 @@ def validate_templates(template_dir: Path | None = None) -> list[str]:
                         convert_unit(1.0, unit, vunit)
                     except ValueError as exc:
                         problems.append(f"{tid}/{category}: '{src}': {exc}")
+        problems += check_calibration(tid, t.get("machine_config", {}).get("calibration", {}), vocab)
+        defect_types = load_defect_types(template_dir)
+        for src, dst in t.get("value_maps", {}).get("defect_type", {}).items():
+            if dst not in defect_types:
+                problems.append(f"{tid}/value_maps.defect_type: '{src}' -> unknown defect type '{dst}'")
+    return problems
+
+
+def check_calibration(owner: str, calibration: dict[str, Any], vocab: dict[str, Any]) -> list[str]:
+    """Structural check of calibration functions (linear or polynomial, numeric, known target)."""
+    problems = []
+    for target, cal in calibration.items():
+        if target.startswith("_"):
+            continue
+        if target not in vocab:
+            problems.append(f"{owner}/calibration: unknown target tag '{target}'")
+        elif vocab[target].get("type") != "number":
+            problems.append(f"{owner}/calibration: '{target}' is not numeric")
+        if not isinstance(cal, dict):
+            problems.append(f"{owner}/calibration: '{target}' must be an object")
+            continue
+        if "poly" in cal:
+            if not isinstance(cal["poly"], list) or not cal["poly"] or not all(isinstance(c, (int, float)) for c in cal["poly"]):
+                problems.append(f"{owner}/calibration: '{target}'.poly must be a non-empty list of numbers")
+        elif not all(isinstance(cal.get(k, 0), (int, float)) for k in ("scale", "offset")):
+            problems.append(f"{owner}/calibration: '{target}' scale/offset must be numbers")
     return problems
 
 
@@ -248,11 +302,9 @@ def convert_scalar(value: Any, spec: dict[str, Any], vocab_entry: dict[str, Any]
         unit, vunit = spec.get("unit"), vocab_entry.get("unit")
         if unit and vunit and unit != vunit:
             out = convert_unit(out, unit, vunit)
-        cal = (calibration or {}).get(target)
-        if cal:
-            out = out * float(cal.get("scale", 1.0)) + float(cal.get("offset", 0.0))
+        out = float(apply_calibration(out, (calibration or {}).get(target)))
         out = round(out, 6)
-        if out.is_integer() and vocab_entry.get("unit") is None:
+        if out.is_integer() and vocab_entry.get("unit") in (None, "px"):
             out = int(out)
     return out
 
@@ -370,10 +422,7 @@ def homogenize_table(
             col = pd.to_numeric(df[src], errors="coerce").astype(float)
             a, b = _affine(spec.get("unit"), ventry.get("unit"))
             col = col * a + b
-            cal = calibration.get(target)
-            if cal:
-                col = col * float(cal.get("scale", 1.0)) + float(cal.get("offset", 0.0))
-            out[target] = col
+            out[target] = apply_calibration(col, calibration.get(target))
         else:
             out[target] = df[src].astype(str)
     if keep_unmapped:
@@ -382,9 +431,12 @@ def homogenize_table(
                 out[f"unmapped.{c}"] = df[c]
 
     resample = bool((tspec or {}).get("resample", True))
-    if secs is not None and resample and step_s and step_s > 0 and len(out) > 1:
+    resampled = bool(secs is not None and resample and step_s and step_s > 0 and len(out) > 1)
+    if resampled:
         out = _resample(out, step_s)
-    return out.reset_index(drop=True)
+    out = out.reset_index(drop=True)
+    out.attrs["resampled"] = resampled
+    return out
 
 
 def _resample(df: pd.DataFrame, step_s: float) -> pd.DataFrame:

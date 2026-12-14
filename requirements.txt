@@ -38,6 +38,7 @@ pydantic_core==2.50.5
 pydeck==0.9.4
 Pygments==2.21.0
 pymongo==4.20.3
+pypdf==7.4.0
 pytest==9.2.0
 python-calamine==0.10.0
 python-dateutil==4.0.0

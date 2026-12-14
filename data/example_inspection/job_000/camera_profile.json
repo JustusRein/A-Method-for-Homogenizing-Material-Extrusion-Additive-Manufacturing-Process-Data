@@ -1,0 +1,36 @@
+{
+  "schema": "mexdata.camera_profile",
+  "schema_version": "1.0",
+  "camera_id": "realsense-d405-01",
+  "model": "Intel RealSense D405",
+  "serial": "EXAMPLE-D405-01",
+  "stream": "color",
+  "width": 1280,
+  "height": 720,
+  "K": [
+    [
+      645.0,
+      0.0,
+      640.0
+    ],
+    [
+      0.0,
+      645.0,
+      360.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "distortion_model": "brown_conrady",
+  "distortion_coeffs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "machine_id": "mk4-01"
+}

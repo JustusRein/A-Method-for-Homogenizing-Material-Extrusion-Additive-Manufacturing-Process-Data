@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mexdata.camera_pose",
+  "title": "Camera pose relative to the build plate (OpenCV object->camera transform)",
+  "type": "object",
+  "required": [
+    "schema",
+    "image",
+    "T_camera_from_bed",
+    "status"
+  ],
+  "properties": {
+    "schema": {
+      "const": "mexdata.camera_pose"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "image": {
+      "type": "string"
+    },
+    "capture": {
+      "type": "string"
+    },
+    "camera_profile": {
+      "type": "string"
+    },
+    "T_camera_from_bed": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "array",
+        "minItems": 4,
+        "maxItems": 4,
+        "items": {
+          "type": "number"
+        }
+      }
+    },
+    "translation_unit": {
+      "enum": [
+        "m",
+        "mm",
+        "cm"
+      ]
+    },
+    "quality": {
+      "type": "object",
+      "properties": {
+        "match_count": {
+          "type": "integer"
+        },
+        "inlier_count": {
+          "type": "integer"
+        },
+        "inlier_coverage": {
+          "type": "number"
+        },
+        "reprojection_median_px": {
+          "type": "number"
+        },
+        "reprojection_p95_px": {
+          "type": "number"
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "accepted",
+        "provisional",
+        "rejected"
+      ]
+    },
+    "rejection_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

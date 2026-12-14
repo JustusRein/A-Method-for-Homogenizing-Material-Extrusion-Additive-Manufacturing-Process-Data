@@ -11,7 +11,8 @@ def test_categorize():
     assert categorize("img000001.JPG") == "image"
     assert categorize("telemetry.csv") == "timeseries"
     assert categorize("bundle.zip") == "archive"
-    assert categorize("unknown.xyz") == "other"
+    assert categorize("unknown.qqq") == "other"
+    assert categorize("cloud.xyz") == "scan"
 
 
 def test_prusaslicer_gcode(data_dir):

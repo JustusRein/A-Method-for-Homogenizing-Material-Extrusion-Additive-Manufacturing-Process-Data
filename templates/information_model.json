@@ -1,0 +1,323 @@
+{
+  "description": "System information model of the paper (Fig. 2): classes of the physical and digital MEX AM twins on machine, process and plant level and their associations with multiplicities. Used to build the manufacturing plant ontology (graph of all asset instances) and to check the multiplicities of the stored instances.",
+  "version": "1.0",
+  "classes": {
+    "physical_plant_twin": {
+      "label": "physical plant twin",
+      "collection": "plants",
+      "id": "plant_id"
+    },
+    "physical_process_twin": {
+      "label": "physical MEX AM process twin",
+      "collection": "processes",
+      "id": "process_id"
+    },
+    "physical_machine_twin": {
+      "label": "physical MEX AM machine twin",
+      "collection": "machines",
+      "id": "machine_id"
+    },
+    "internal_sensor": {
+      "label": "MEX AM machine internal sensor",
+      "collection": "sensors",
+      "id": "sensor_id",
+      "filter": {
+        "kind": "internal"
+      }
+    },
+    "external_physical_sensor": {
+      "label": "external physical sensor",
+      "collection": "sensors",
+      "id": "sensor_id",
+      "filter": {
+        "kind": "external"
+      }
+    },
+    "physical_environment": {
+      "label": "physical environment",
+      "collection": "environments",
+      "id": "environment_id"
+    },
+    "filament": {
+      "label": "filament",
+      "collection": "filaments",
+      "id": "filament_id"
+    },
+    "plant_twin_database": {
+      "label": "plant twin database",
+      "derived": "database",
+      "level": "plant"
+    },
+    "process_twin_database": {
+      "label": "MEX AM process twin database",
+      "derived": "database",
+      "level": "process"
+    },
+    "machine_database": {
+      "label": "MEX AM machine database",
+      "derived": "database",
+      "level": "machine"
+    },
+    "digital_plant_twin": {
+      "label": "digital plant twin",
+      "collection": "digital_twins",
+      "id": "twin_id",
+      "filter": {
+        "level": "plant"
+      }
+    },
+    "digital_process_twin": {
+      "label": "digital MEX AM process twin",
+      "collection": "digital_twins",
+      "id": "twin_id",
+      "filter": {
+        "level": "process"
+      }
+    },
+    "digital_machine_twin": {
+      "label": "digital MEX AM machine twin",
+      "collection": "digital_twins",
+      "id": "twin_id",
+      "filter": {
+        "level": "machine"
+      }
+    },
+    "plant_simulation_model": {
+      "label": "plant simulation model",
+      "collection": "simulation_models",
+      "id": "model_id",
+      "filter": {
+        "level": "plant"
+      }
+    },
+    "process_simulation_model": {
+      "label": "process simulation model",
+      "collection": "simulation_models",
+      "id": "model_id",
+      "filter": {
+        "level": "process"
+      }
+    },
+    "machine_simulation_model": {
+      "label": "machine simulation model",
+      "collection": "simulation_models",
+      "id": "model_id",
+      "filter": {
+        "level": "machine"
+      }
+    },
+    "additive_manufacturing_job": {
+      "label": "additive manufacturing job",
+      "collection": "jobs",
+      "id": "job_id"
+    },
+    "cad_model": {
+      "label": "CAD model",
+      "collection": "datasets",
+      "id": "_id",
+      "filter": {
+        "data_types": "cad_model"
+      }
+    },
+    "process_parameter": {
+      "label": "process parameter",
+      "derived": "process_parameter"
+    }
+  },
+  "associations": [
+    {
+      "name": "comprises",
+      "from": "physical_plant_twin",
+      "to": "physical_process_twin",
+      "from_mult": "1",
+      "to_mult": "1..*",
+      "key": "plant_id",
+      "key_on": "to"
+    },
+    {
+      "name": "comprises",
+      "from": "physical_process_twin",
+      "to": "physical_machine_twin",
+      "from_mult": "1",
+      "to_mult": "1..*",
+      "key": "process_id",
+      "key_on": "to"
+    },
+    {
+      "name": "has",
+      "from": "physical_machine_twin",
+      "to": "internal_sensor",
+      "from_mult": "1",
+      "to_mult": "0..*",
+      "key": "machine_id",
+      "key_on": "to"
+    },
+    {
+      "name": "has",
+      "from": "physical_process_twin",
+      "to": "external_physical_sensor",
+      "from_mult": "1",
+      "to_mult": "0..*",
+      "key": "process_id",
+      "key_on": "to"
+    },
+    {
+      "name": "takes place in",
+      "from": "physical_process_twin",
+      "to": "physical_environment",
+      "from_mult": "1",
+      "to_mult": "1",
+      "key": "process_id",
+      "key_on": "to"
+    },
+    {
+      "name": "uses",
+      "from": "physical_process_twin",
+      "to": "filament",
+      "from_mult": "1",
+      "to_mult": "1..*",
+      "key": "process_id",
+      "key_on": "to"
+    },
+    {
+      "name": "stores data in",
+      "from": "physical_plant_twin",
+      "to": "plant_twin_database",
+      "from_mult": "1",
+      "to_mult": "0..1",
+      "key": "plant_id",
+      "key_on": "derived"
+    },
+    {
+      "name": "stores data in",
+      "from": "physical_process_twin",
+      "to": "process_twin_database",
+      "from_mult": "1",
+      "to_mult": "0..1",
+      "key": "process_id",
+      "key_on": "derived"
+    },
+    {
+      "name": "stores data in",
+      "from": "physical_machine_twin",
+      "to": "machine_database",
+      "from_mult": "1",
+      "to_mult": "0..1",
+      "key": "machine_id",
+      "key_on": "derived"
+    },
+    {
+      "name": "is represented by",
+      "from": "physical_plant_twin",
+      "to": "digital_plant_twin",
+      "from_mult": "1",
+      "to_mult": "0..1",
+      "key": "physical_id",
+      "key_on": "to"
+    },
+    {
+      "name": "is represented by",
+      "from": "physical_process_twin",
+      "to": "digital_process_twin",
+      "from_mult": "1",
+      "to_mult": "0..1",
+      "key": "physical_id",
+      "key_on": "to"
+    },
+    {
+      "name": "is represented by",
+      "from": "physical_machine_twin",
+      "to": "digital_machine_twin",
+      "from_mult": "1",
+      "to_mult": "0..1",
+      "key": "physical_id",
+      "key_on": "to"
+    },
+    {
+      "name": "reads from",
+      "from": "digital_plant_twin",
+      "to": "plant_twin_database",
+      "from_mult": "0..1",
+      "to_mult": "0..1",
+      "key": "physical_id",
+      "key_on": "derived"
+    },
+    {
+      "name": "reads from",
+      "from": "digital_process_twin",
+      "to": "process_twin_database",
+      "from_mult": "0..1",
+      "to_mult": "0..1",
+      "key": "physical_id",
+      "key_on": "derived"
+    },
+    {
+      "name": "reads from",
+      "from": "digital_machine_twin",
+      "to": "machine_database",
+      "from_mult": "0..1",
+      "to_mult": "0..1",
+      "key": "physical_id",
+      "key_on": "derived"
+    },
+    {
+      "name": "has",
+      "from": "digital_plant_twin",
+      "to": "plant_simulation_model",
+      "from_mult": "0..1",
+      "to_mult": "0..*",
+      "key": "twin_id",
+      "key_on": "to"
+    },
+    {
+      "name": "has",
+      "from": "digital_process_twin",
+      "to": "process_simulation_model",
+      "from_mult": "0..1",
+      "to_mult": "0..*",
+      "key": "twin_id",
+      "key_on": "to"
+    },
+    {
+      "name": "has",
+      "from": "digital_machine_twin",
+      "to": "machine_simulation_model",
+      "from_mult": "0..1",
+      "to_mult": "0..*",
+      "key": "twin_id",
+      "key_on": "to"
+    },
+    {
+      "name": "is executed on",
+      "from": "additive_manufacturing_job",
+      "to": "physical_machine_twin",
+      "from_mult": "1..*",
+      "to_mult": "1",
+      "key": "machine_id",
+      "key_on": "from"
+    },
+    {
+      "name": "manufactures",
+      "from": "additive_manufacturing_job",
+      "to": "cad_model",
+      "from_mult": "1",
+      "to_mult": "1..*",
+      "key": "cad_model_ids",
+      "key_on": "from"
+    },
+    {
+      "name": "is based on",
+      "from": "additive_manufacturing_job",
+      "to": "process_parameter",
+      "from_mult": "1",
+      "to_mult": "1",
+      "key": "job_id",
+      "key_on": "derived"
+    }
+  ],
+  "notes": [
+    "Fig. 2 constraint {digital MEX AM process twin = null}: if no digital process twin exists, job data is stored in the MEX AM machine database (datasets keep their machine_id scope).",
+    "Databases are logical: a twin database is the set of datasets scoped to that twin (plant_id / process_id / machine_id). It exists as soon as data is stored for the twin.",
+    "Process parameters are embedded in the job (homogenized from the G-code / 3MF of the job)."
+  ]
+}

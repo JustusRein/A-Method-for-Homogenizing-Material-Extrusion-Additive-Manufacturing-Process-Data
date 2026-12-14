@@ -1,0 +1,20 @@
+{
+  "schema": "mexdata.capture",
+  "schema_version": "1.0",
+  "image": "observations/layer_00000.jpg",
+  "image_sha256": "45be0c9f0fc508b56132bdb87b912a247b24ee3482211e13b2933f65c90a4b1a",
+  "captured_at": "2026-11-12T07:10:00Z",
+  "printer_id": "mk4-01",
+  "job_id": "inspection-job-000",
+  "layer_index": 0,
+  "z_mm": 0.2,
+  "camera": {
+    "camera_id": "realsense-d405-01",
+    "role": "observation",
+    "serial": "EXAMPLE-D405-01",
+    "stream": "color",
+    "width": 1280,
+    "height": 720
+  },
+  "sheet_id": "smooth-pei-01"
+}

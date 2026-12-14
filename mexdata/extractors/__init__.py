@@ -23,11 +23,20 @@ CATEGORY_BY_EXT: dict[str, str] = {
     ".bgcode": "bgcode",
     ".3mf": "3mf",
     ".stl": "stl",
-    ".obj": "cad",
     ".amf": "cad",
     ".step": "cad",
     ".stp": "cad",
-    ".ply": "cad",
+    ".f3d": "cad",
+    ".sldprt": "cad",
+    ".ipt": "cad",
+    ".fcstd": "cad",
+    ".scad": "cad",
+    ".obj": "scan",
+    ".ply": "scan",
+    ".xyz": "scan",
+    ".pts": "scan",
+    ".asc": "scan",
+    ".dcm": "scan",
     ".png": "image",
     ".jpg": "image",
     ".jpeg": "image",
@@ -48,10 +57,12 @@ CATEGORY_BY_EXT: dict[str, str] = {
     ".cfg": "config",
     ".xml": "config",
     ".zip": "archive",
+    ".bin": "config",
     ".pdf": "document",
     ".docx": "document",
     ".pptx": "document",
     ".mp4": "video",
+    ".mov": "video",
 }
 
 
@@ -70,15 +81,41 @@ class Extraction:
     context: dict[str, Any] = field(default_factory=dict)
     table: pd.DataFrame | None = None
     children: list[tuple[str, bytes]] = field(default_factory=list)
+    annotations: list[dict[str, Any]] = field(default_factory=list)
 
 
 Extractor = Callable[[bytes, str], Extraction]
 
 
+_PLUGINS: dict[str, Extractor] = {}
+
+
+def register_extractor(category: str, fn: Extractor, extensions: tuple[str, ...] = ()) -> None:
+    """Plug-in hook for additional processing scripts / feature extraction stages (paper, section 4:
+    modular processing pipelines). Modules listed in MEXDATA_PLUGINS are imported at start-up and
+    may call this function."""
+    _PLUGINS[category] = fn
+    for ext in extensions:
+        CATEGORY_BY_EXT[ext if ext.startswith(".") else f".{ext}"] = category
+
+
+def load_plugins() -> None:
+    import importlib
+
+    from ..config import get_settings
+
+    for mod in get_settings().plugins:
+        importlib.import_module(mod.strip())
+
+
 def _registry() -> dict[str, Extractor]:
-    from . import cad, config, gcode, image, machine_log, threemf, timeseries
+    from . import annotation, cad, config, document, gcode, image, machine_log, scan, threemf, timeseries, video
 
     return {
+        "annotation": annotation.extract,
+        "document": document.extract,
+        "scan": scan.extract,
+        "video": video.extract,
         "gcode": gcode.extract,
         "bgcode": gcode.extract_bgcode,
         "3mf": threemf.extract,
@@ -88,7 +125,19 @@ def _registry() -> dict[str, Extractor]:
         "timeseries": timeseries.extract,
         "machine_log": machine_log.extract,
         "config": config.extract,
+        **_PLUGINS,
     }
+
+
+def refine_category(category: str, data: bytes, name: str) -> str:
+    """Content based refinement: JSON files that are image annotations (detections, capture, pose,
+    camera profile, label) get their own category."""
+    if category == "config" and name.lower().endswith(".json"):
+        from .annotation import sniff
+
+        if sniff(data, name):
+            return "annotation"
+    return category
 
 
 def extract(data: bytes, name: str, category: str | None = None) -> Extraction:

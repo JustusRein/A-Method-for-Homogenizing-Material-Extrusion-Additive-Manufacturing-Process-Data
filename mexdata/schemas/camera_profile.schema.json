@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mexdata.camera_profile",
+  "title": "Intrinsic camera calibration (external physical sensor)",
+  "type": "object",
+  "required": [
+    "schema",
+    "camera_id",
+    "width",
+    "height",
+    "K",
+    "distortion_model",
+    "distortion_coeffs"
+  ],
+  "properties": {
+    "schema": {
+      "const": "mexdata.camera_profile"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "camera_id": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "serial": {
+      "type": "string"
+    },
+    "stream": {
+      "type": "string"
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "K": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "items": {
+          "type": "number"
+        }
+      }
+    },
+    "distortion_model": {
+      "type": "string"
+    },
+    "distortion_coeffs": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    },
+    "process_id": {
+      "type": "string"
+    },
+    "machine_id": {
+      "type": "string"
+    }
+  }
+}

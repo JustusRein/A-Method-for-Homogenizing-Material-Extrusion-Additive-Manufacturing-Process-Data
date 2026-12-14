@@ -1,0 +1,35 @@
+{
+  "schema": "mexdata.camera_pose",
+  "schema_version": "1.0",
+  "image": "observations/layer_00000.jpg",
+  "capture": "captures/layer_00000.capture.json",
+  "camera_profile": "camera_profile.json",
+  "T_camera_from_bed": [
+    [
+      0.556934,
+      -0.830557,
+      0.0,
+      0.017592
+    ],
+    [
+      -0.825973,
+      -0.553861,
+      -0.104913,
+      0.161402
+    ],
+    [
+      0.087136,
+      0.05843,
+      -0.994481,
+      0.235299
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "translation_unit": "m",
+  "status": "provisional"
+}

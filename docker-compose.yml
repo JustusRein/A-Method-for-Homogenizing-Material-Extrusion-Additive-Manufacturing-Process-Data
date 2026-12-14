@@ -36,7 +36,8 @@ services:
     volumes:
       - mongo-data:/data/db
     ports:
-      - "${MONGO_PORT:-27017}:27017"
+      # only reachable from this host (MongoDB runs without authentication inside the compose network)
+      - "${MONGO_BIND:-127.0.0.1}:${MONGO_PORT:-27017}:27017"
     healthcheck:
       test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand(\"ping\").ok' || mongo --quiet --eval 'db.adminCommand(\"ping\").ok'"]
       interval: 5s

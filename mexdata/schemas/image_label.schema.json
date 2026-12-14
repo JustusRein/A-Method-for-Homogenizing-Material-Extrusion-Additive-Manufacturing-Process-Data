@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mexdata.image_label",
+  "title": "Reviewed / manual label of one image (error type, error position, print success, camera position)",
+  "type": "object",
+  "required": [
+    "schema",
+    "image",
+    "defects",
+    "print_success"
+  ],
+  "properties": {
+    "schema": {
+      "const": "mexdata.image_label"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "image": {
+      "type": "string"
+    },
+    "image_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "job_id": {
+      "type": "string"
+    },
+    "layer_index": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "z_mm": {
+      "type": "number"
+    },
+    "camera_id": {
+      "type": "string"
+    },
+    "reference_image": {
+      "type": "string"
+    },
+    "defects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "bbox_xyxy"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "bbox_xyxy": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "x1, y1, x2, y2 in px"
+          },
+          "frame": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "source": {
+            "enum": [
+              "manual",
+              "model",
+              "reviewed"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "print_success": {
+      "type": "boolean"
+    },
+    "camera_position_mm": {
+      "type": "object",
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      }
+    },
+    "labelled_by": {
+      "type": "string"
+    },
+    "labelled_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
