@@ -98,7 +98,9 @@ All settings are listed in [`.env.example`](.env.example).
 
 `mexdata ontology --validate` reports where stored data does not satisfy Fig. 2. With the example
 data it lists the jobs for which only G-code (no CAD file) and the inspection job for which only
-images (no G-code) exist; these are gaps of the example data, not of the model.
+images (no G-code) exist; these are gaps of the example data, not of the model. The Benchy job
+(`benchy-mk3s`) is complete: CAD model (`data/example_cad/3DBenchy.stl`), G-code, Octolapse
+layer images and snapshot metadata.
 
 ## Asset dictionaries
 
@@ -162,10 +164,9 @@ Python 3.10 or newer. `requirements.txt` holds the tested, pinned versions.
 * `templates/asset_dictionaries/` harmonized vocabulary and asset dictionary templates
 * `templates/process_model.json`, `templates/information_model.json` process model (Fig. 1) and system information model (Fig. 2)
 * `mexdata/schemas/` JSON Schemas of the exchange formats (`mexdata schema <name>`)
-* `data/` example data (`example_timeseries/` is synthetic; `example_inspection/` see its README)
+* `data/` example data (`example_cad/` 3DBenchy, public domain; `example_timeseries/` is synthetic; `example_inspection/` see its README)
 * `docker/`, `docker-compose.yml`, `.env.example` deployment
 * `tests/` unit tests
-* `legacy/` the original prototype (Streamlit pages, REST PoC, scripts) kept for reference
 
 ## License
 

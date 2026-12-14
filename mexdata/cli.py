@@ -23,6 +23,7 @@ DEMO_MACHINES = [
 # (relative path in data dir, machine_id, job_id)
 DEMO_FILES = [
     ("example_production_plan/production_plan.csv", None, None),
+    ("example_cad/3DBenchy.stl", "mk3s-01", "benchy-mk3s"),
     ("artificial_zip.zip", "mk3s-01", "benchy-mk3s"),
     ("test_gcodes/Keychain_Dual_Color_QOI_0.4n_0.2mm_PLA_COREONE_9m.gcode", "coreone-01", "keychain-coreone"),
     ("test_gcodes/Keychain_Dual_Color_QOI_0.4n_0.2mm_PLA_COREONE_9m.bgcode", "coreone-01", "keychain-coreone"),

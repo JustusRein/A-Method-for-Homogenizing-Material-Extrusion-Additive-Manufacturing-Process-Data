@@ -4,7 +4,6 @@
 **/*.pyc
 .venv
 venv
-legacy
 uploads
 temp
 *.egg-info
