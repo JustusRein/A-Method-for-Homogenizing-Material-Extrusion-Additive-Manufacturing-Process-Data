@@ -36,8 +36,8 @@ jobs:
           push: false
       - name: end-to-end test with docker compose
         run: |
-          ./start.sh
-          API=$(grep '^API_PORT=' .env | cut -d= -f2)
+          docker compose up -d --build
+          API=47800
           docker compose logs init
           test "$(docker compose ps -a init --format '{{.ExitCode}}')" = "0"
           for i in $(seq 1 30); do curl -sf localhost:$API/health && break; sleep 2; done

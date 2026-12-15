@@ -1,8 +1,12 @@
 # MEX AM process data homogenization: MongoDB + ingestion pipeline + REST API + web UI
 #
 #   docker compose up -d            start everything (example data is ingested once)
-#   http://localhost:8501           web UI (Streamlit)
-#   http://localhost:8000/docs      REST API (FastAPI / OpenAPI)
+#   http://localhost:47801          web UI (Streamlit)
+#   http://localhost:47800/docs     REST API (FastAPI / OpenAPI)
+#
+# Host ports are rarely used ones (47800-47817) and bound to 127.0.0.1 only, so nothing is reachable
+# from the network and Windows does not ask for firewall access. Set BIND_ADDRESS=0.0.0.0 in .env
+# to make API and UI reachable from other machines.
 #   docker compose run --rm cli ingest /input --machine mk4-01 --job my-job
 #   docker compose run --rm -T cli export --format csv > metadata.csv
 #
@@ -37,7 +41,7 @@ services:
       - mongo-data:/data/db
     ports:
       # only reachable from this host (MongoDB runs without authentication inside the compose network)
-      - "${MONGO_BIND:-127.0.0.1}:${MONGO_PORT:-27017}:27017"
+      - "${MONGO_BIND:-127.0.0.1}:${MONGO_PORT:-47817}:27017"
     healthcheck:
       test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand(\"ping\").ok' || mongo --quiet --eval 'db.adminCommand(\"ping\").ok'"]
       interval: 5s
@@ -59,7 +63,7 @@ services:
     <<: *app
     command: ["uvicorn", "mexdata.api:app", "--host", "0.0.0.0", "--port", "8000"]
     ports:
-      - "${API_PORT:-8000}:8000"
+      - "${BIND_ADDRESS:-127.0.0.1}:${API_PORT:-47800}:8000"
     depends_on:
       mongo:
         condition: service_healthy
@@ -70,7 +74,7 @@ services:
     <<: *app
     command: ["streamlit", "run", "mexdata/ui.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true", "--browser.gatherUsageStats=false", "--server.maxUploadSize=2000"]
     ports:
-      - "${UI_PORT:-8501}:8501"
+      - "${BIND_ADDRESS:-127.0.0.1}:${UI_PORT:-47801}:8501"
     depends_on:
       mongo:
         condition: service_healthy
