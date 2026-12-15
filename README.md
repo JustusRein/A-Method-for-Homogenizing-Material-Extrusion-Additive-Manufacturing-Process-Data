@@ -19,13 +19,20 @@ Requirements: Docker with the compose plugin (Docker Desktop on Windows/macOS, D
 ```bash
 git clone https://github.com/JustusRein/A-Method-for-Homogenizing-Material-Extrusion-Additive-Manufacturing-Process-Data.git
 cd A-Method-for-Homogenizing-Material-Extrusion-Additive-Manufacturing-Process-Data
-docker compose up -d --build
+./start.sh                 # Linux / macOS
+.\start.ps1               # Windows PowerShell
 ```
+
+The start script checks which host ports are free (API from 8000, UI from 8501, MongoDB from
+27017 upwards), writes them to `.env`, runs `docker compose up -d --build` and prints the URLs.
+If PowerShell blocks the script: `powershell -ExecutionPolicy Bypass -File .\start.ps1`.
+Plain `docker compose up -d --build` works as well and uses the ports in `.env` (default 8000,
+8501, 27017).
 
 | Service | URL / purpose |
 |---|---|
 | `ui`    | <http://localhost:8501> web interface: ingest, datasets (incl. images with labelled defects), jobs and process steps, plant and machines, twins and ontology, dictionaries, export |
-| `api`   | <http://localhost:8000/docs> REST API (OpenAPI) |
+| `api`   | <http://localhost:8000/docs> REST API (OpenAPI); the start script prints the actual port |
 | `mongo` | MongoDB 7 (published on `127.0.0.1:27017` only, data in the `mongo-data` volume) |
 | `init`  | one-shot: indexes, template validation and, on first start, the example plant, printers and data |
 
@@ -75,8 +82,9 @@ docker compose down        # stop (add -v to delete the database volume)
 The image is built once by the `init` service and reused by `api`, `ui` and `cli`. On the very first
 start Docker prints `pull access denied for mexdata` before building it; that message is harmless.
 
-**Port already in use** (`Bind for 0.0.0.0:8000 failed: port is already allocated`): choose other
-host ports in a file `.env` next to `docker-compose.yml`, e.g.
+**Port already in use** (`Bind for 0.0.0.0:8000 failed: port is already allocated`): use the start
+script, which picks free ports automatically, or set the host ports yourself in a file `.env` next to
+`docker-compose.yml`, e.g.
 
 ```
 API_PORT=8001

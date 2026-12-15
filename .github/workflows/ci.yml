@@ -36,13 +36,14 @@ jobs:
           push: false
       - name: end-to-end test with docker compose
         run: |
-          docker compose up -d --build
+          ./start.sh
+          API=$(grep '^API_PORT=' .env | cut -d= -f2)
           docker compose logs init
           test "$(docker compose ps -a init --format '{{.ExitCode}}')" = "0"
-          for i in $(seq 1 30); do curl -sf localhost:8000/health && break; sleep 2; done
-          curl -sf "localhost:8000/export?format=csv&category=gcode" | head -3
+          for i in $(seq 1 30); do curl -sf localhost:$API/health && break; sleep 2; done
+          curl -sf "localhost:$API/export?format=csv&category=gcode" | head -3
           docker compose run --rm -T cli stats
           docker compose run --rm -T cli verify > verify.json || (cat verify.json; exit 1)
-          curl -sf localhost:8000/ontology.ttl | head -5
-          curl -sf "localhost:8000/datasets?defect=true&limit=1" | grep -q defect_classes
+          curl -sf localhost:$API/ontology.ttl | head -5
+          curl -sf "localhost:$API/datasets?defect=true&limit=1" | grep -q defect_classes
           docker compose down -v
