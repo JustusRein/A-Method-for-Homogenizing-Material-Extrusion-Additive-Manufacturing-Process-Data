@@ -26,7 +26,8 @@ cd A-Method-for-Homogenizing-Material-Extrusion-Additive-Manufacturing-Process-D
 The start script checks on `127.0.0.1` whether the preferred host ports are free (UI 47801,
 API 47800, MongoDB 47817; rarely used ports), takes the next free one otherwise, writes the ports
 to `.env`, runs `docker compose up -d --build` and prints the URLs. If PowerShell blocks the
-script: `powershell -ExecutionPolicy Bypass -File .\start.ps1`. Plain `docker compose up -d --build`
+script: `powershell -ExecutionPolicy Bypass -File .\start.ps1`. `./start.sh --no-build` /
+`.\start.ps1 -NoBuild` restart without rebuilding the image. Plain `docker compose up -d --build`
 works as well and uses the ports in `.env` (or the defaults above).
 
 | Service | URL / purpose |
@@ -79,16 +80,21 @@ docker compose down        # stop (add -v to delete the database volume)
 * Behind a TLS-intercepting proxy, build with
   `docker build --secret id=ca_cert,src=/path/to/ca.crt --build-arg HTTPS_PROXY=... -f docker/Dockerfile .`
 
-The image is built once by the `init` service and reused by `api`, `ui` and `cli`. On the very first
-start Docker prints `pull access denied for mexdata` before building it; that message is harmless.
+### Ports and network
 
 The host ports are rarely used ones (UI 47801, API 47800, MongoDB 47817) and are bound to
 `127.0.0.1`, so the services are only reachable from this computer and Windows does not ask for
 network / firewall access. To use other ports or to reach API and UI from other machines, set
 `API_PORT`, `UI_PORT`, `MONGO_PORT` or `BIND_ADDRESS=0.0.0.0` in a file `.env` next to
-`docker-compose.yml`.
+`docker-compose.yml`. All settings are listed in [`.env.example`](.env.example).
 
-All settings are listed in [`.env.example`](.env.example).
+### Troubleshooting
+
+* `pull access denied for mexdata` on the very first start is harmless: the image is built locally
+  by the `init` service and reused by `api`, `ui` and `cli`.
+* `port is already allocated`: use the start script (it picks free ports) or set other ports in `.env`.
+* After switching `MONGO_IMAGE` or to start from scratch: `docker compose down -v` (deletes the data).
+* Logs: `docker compose logs init` (ingestion of the example data), `docker compose logs api`.
 
 ## How the code maps to the paper
 
@@ -161,6 +167,18 @@ containers, so no rebuild is needed. **Calibrating one machine:** set
 `machine_config.calibration` (`{"sensor.nozzle_temperature": {"scale": 1.0, "offset": -1.5}}` or a
 polynomial `{"sensor.bed_temperature": {"poly": [c0, c1, c2]}}`) in
 the UI or via `register-machine --overrides file.json`, then run `mexdata rehomogenize --machine <id>`.
+
+## Example data
+
+| Folder | Content | Origin |
+|---|---|---|
+| `data/artificial_zip.zip` | 3DBenchy G-code (MK3S) with 240 Octolapse layer images and snapshot metadata | from the original prototype |
+| `data/test_gcodes/`, `data/diff_slicers/` | G-code / bgcode / 3MF / STL from PrusaSlicer, OrcaSlicer, Bambu Studio | from the original prototype |
+| `data/example_cad/` | 3DBenchy STL | public domain (see its README) |
+| `data/example_timeseries/` | printer telemetry | **synthetic** (see its README) |
+| `data/example_inspection/` | layer images, reference renders and detector results of one print | from the external geometric QA; partly illustrative (see its README) |
+| `data/example_production_plan/` | production plan creating the example jobs | illustrative |
+| `data/test_images/` | single test images | from the original prototype |
 
 ## Development without Docker
 
