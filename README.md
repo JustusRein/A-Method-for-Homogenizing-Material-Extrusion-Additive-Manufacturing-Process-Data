@@ -19,13 +19,20 @@ Requirements: Docker with the compose plugin (Docker Desktop on Windows/macOS, D
 ```bash
 git clone https://github.com/JustusRein/A-Method-for-Homogenizing-Material-Extrusion-Additive-Manufacturing-Process-Data.git
 cd A-Method-for-Homogenizing-Material-Extrusion-Additive-Manufacturing-Process-Data
-docker compose up -d --build
+./start.sh                 # Linux / macOS
+.\start.ps1               # Windows PowerShell
 ```
+
+The start script checks on `127.0.0.1` whether the preferred host ports are free (UI 47801,
+API 47800, MongoDB 47817; rarely used ports), takes the next free one otherwise, writes the ports
+to `.env`, runs `docker compose up -d --build` and prints the URLs. If PowerShell blocks the
+script: `powershell -ExecutionPolicy Bypass -File .\start.ps1`. Plain `docker compose up -d --build`
+works as well and uses the ports in `.env` (or the defaults above).
 
 | Service | URL / purpose |
 |---|---|
 | `ui`    | <http://localhost:47801> web interface: ingest, datasets (incl. images with labelled defects), jobs and process steps, plant and machines, twins and ontology, dictionaries, export |
-| `api`   | <http://localhost:47800/docs> REST API (OpenAPI) |
+| `api`   | <http://localhost:47800/docs> REST API (OpenAPI); the start script prints the actual ports |
 | `mongo` | MongoDB 7 (published on `127.0.0.1:47817` only, data in the `mongo-data` volume) |
 | `init`  | one-shot: indexes, template validation and, on first start, the example plant, printers and data |
 
