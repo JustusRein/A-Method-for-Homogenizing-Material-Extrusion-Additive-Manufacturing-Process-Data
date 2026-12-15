@@ -72,6 +72,18 @@ docker compose down        # stop (add -v to delete the database volume)
 * Behind a TLS-intercepting proxy, build with
   `docker build --secret id=ca_cert,src=/path/to/ca.crt --build-arg HTTPS_PROXY=... -f docker/Dockerfile .`
 
+**Port already in use** (`Bind for 0.0.0.0:8000 failed: port is already allocated`): choose other
+host ports in a file `.env` next to `docker-compose.yml`, e.g.
+
+```
+API_PORT=8001
+UI_PORT=8502
+MONGO_PORT=27018
+```
+
+or for one start only: `API_PORT=8001 docker compose up -d` (PowerShell:
+`$env:API_PORT=8001; docker compose up -d`). The API is then at <http://localhost:8001/docs>.
+
 All settings are listed in [`.env.example`](.env.example).
 
 ## How the code maps to the paper

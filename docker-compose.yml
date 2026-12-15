@@ -10,11 +10,11 @@
 
 name: mexdata
 
+# The image is built by the 'init' service only. api, ui and cli reuse it: if several services built
+# the same tag in parallel, Docker Desktop's containerd image store aborts with "image already exists".
 x-app: &app
   image: ${MEXDATA_IMAGE:-mexdata:latest}
-  build:
-    context: .
-    dockerfile: docker/Dockerfile
+  pull_policy: never
   environment:
     MONGODB_URI: mongodb://mongo:27017
     MEXDATA_DB: ${MEXDATA_DB:-mex_am}
@@ -48,6 +48,10 @@ services:
   # one-shot: indexes, template validation, example plant/machines/data
   init:
     <<: *app
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    pull_policy: build
     command: ["sh", "-c", "mexdata init && if [ \"${MEXDATA_DEMO:-1}\" = \"1\" ]; then mexdata demo --data-dir /app/data --skip-if-present; fi"]
     restart: "no"
 
