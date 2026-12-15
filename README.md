@@ -72,6 +72,9 @@ docker compose down        # stop (add -v to delete the database volume)
 * Behind a TLS-intercepting proxy, build with
   `docker build --secret id=ca_cert,src=/path/to/ca.crt --build-arg HTTPS_PROXY=... -f docker/Dockerfile .`
 
+The image is built once by the `init` service and reused by `api`, `ui` and `cli`. On the very first
+start Docker prints `pull access denied for mexdata` before building it; that message is harmless.
+
 **Port already in use** (`Bind for 0.0.0.0:8000 failed: port is already allocated`): choose other
 host ports in a file `.env` next to `docker-compose.yml`, e.g.
 

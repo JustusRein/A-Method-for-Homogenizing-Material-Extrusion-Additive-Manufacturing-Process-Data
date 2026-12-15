@@ -51,7 +51,7 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile
-    pull_policy: build
+    pull_policy: missing   # build when the image does not exist yet (or with --build)
     command: ["sh", "-c", "mexdata init && if [ \"${MEXDATA_DEMO:-1}\" = \"1\" ]; then mexdata demo --data-dir /app/data --skip-if-present; fi"]
     restart: "no"
 
