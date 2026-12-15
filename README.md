@@ -23,17 +23,17 @@ cd A-Method-for-Homogenizing-Material-Extrusion-Additive-Manufacturing-Process-D
 .\start.ps1               # Windows PowerShell
 ```
 
-The start script checks which host ports are free (API from 8000, UI from 8501, MongoDB from
-27017 upwards), writes them to `.env`, runs `docker compose up -d --build` and prints the URLs.
-If PowerShell blocks the script: `powershell -ExecutionPolicy Bypass -File .\start.ps1`.
-Plain `docker compose up -d --build` works as well and uses the ports in `.env` (default 8000,
-8501, 27017).
+The start script checks on `127.0.0.1` whether the preferred host ports are free (UI 47801,
+API 47800, MongoDB 47817; rarely used ports), takes the next free one otherwise, writes the ports
+to `.env`, runs `docker compose up -d --build` and prints the URLs. If PowerShell blocks the
+script: `powershell -ExecutionPolicy Bypass -File .\start.ps1`. Plain `docker compose up -d --build`
+works as well and uses the ports in `.env` (or the defaults above).
 
 | Service | URL / purpose |
 |---|---|
-| `ui`    | <http://localhost:8501> web interface: ingest, datasets (incl. images with labelled defects), jobs and process steps, plant and machines, twins and ontology, dictionaries, export |
-| `api`   | <http://localhost:8000/docs> REST API (OpenAPI); the start script prints the actual port |
-| `mongo` | MongoDB 7 (published on `127.0.0.1:27017` only, data in the `mongo-data` volume) |
+| `ui`    | <http://localhost:47801> web interface: ingest, datasets (incl. images with labelled defects), jobs and process steps, plant and machines, twins and ontology, dictionaries, export |
+| `api`   | <http://localhost:47800/docs> REST API (OpenAPI); the start script prints the actual ports |
+| `mongo` | MongoDB 7 (published on `127.0.0.1:47817` only, data in the `mongo-data` volume) |
 | `init`  | one-shot: indexes, template validation and, on first start, the example plant, printers and data |
 
 On first start an example plant is created (plant, MEX process with environment and filaments,
@@ -82,18 +82,11 @@ docker compose down        # stop (add -v to delete the database volume)
 The image is built once by the `init` service and reused by `api`, `ui` and `cli`. On the very first
 start Docker prints `pull access denied for mexdata` before building it; that message is harmless.
 
-**Port already in use** (`Bind for 0.0.0.0:8000 failed: port is already allocated`): use the start
-script, which picks free ports automatically, or set the host ports yourself in a file `.env` next to
-`docker-compose.yml`, e.g.
-
-```
-API_PORT=8001
-UI_PORT=8502
-MONGO_PORT=27018
-```
-
-or for one start only: `API_PORT=8001 docker compose up -d` (PowerShell:
-`$env:API_PORT=8001; docker compose up -d`). The API is then at <http://localhost:8001/docs>.
+The host ports are rarely used ones (UI 47801, API 47800, MongoDB 47817) and are bound to
+`127.0.0.1`, so the services are only reachable from this computer and Windows does not ask for
+network / firewall access. To use other ports or to reach API and UI from other machines, set
+`API_PORT`, `UI_PORT`, `MONGO_PORT` or `BIND_ADDRESS=0.0.0.0` in a file `.env` next to
+`docker-compose.yml`.
 
 All settings are listed in [`.env.example`](.env.example).
 
@@ -175,7 +168,7 @@ the UI or via `register-machine --overrides file.json`, then run `mexdata rehomo
 python -m venv .venv && source .venv/bin/activate
 pip install -c requirements.txt -e ".[all,dev]"
 pytest                                   # unit tests, no database needed (mongomock)
-export MONGODB_URI=mongodb://localhost:27017
+export MONGODB_URI=mongodb://localhost:47817   # MongoDB of the compose stack
 mexdata init && mexdata demo --data-dir data -v
 uvicorn mexdata.api:app --reload         # API
 streamlit run mexdata/ui.py              # UI
