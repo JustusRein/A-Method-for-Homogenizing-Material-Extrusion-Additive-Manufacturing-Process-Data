@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mexdata"
+version = "1.0.0"
+description = "Homogenization of material extrusion additive manufacturing process data (PLM26 paper reference implementation)"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+authors = [{name = "Justus Rein"}, {name = "Vítor Santos"}]
+dependencies = [
+    "pymongo>=4.6,<5",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "pillow>=10",
+    "h5py>=3.10",
+    "python-calamine>=0.2",
+    "jsonschema>=4.18",
+    "pypdf>=4",
+]
+
+[project.optional-dependencies]
+api = ["fastapi>=0.110", "uvicorn[standard]>=0.29", "python-multipart>=0.0.9"]
+ui = ["streamlit>=1.35"]
+dev = ["pytest>=8", "mongomock>=4.1", "httpx>=0.27"]
+all = ["mexdata[api,ui]"]
+
+[project.scripts]
+mexdata = "mexdata.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["mexdata*"]
+
+[tool.setuptools.package-data]
+mexdata = ["schemas/*.schema.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

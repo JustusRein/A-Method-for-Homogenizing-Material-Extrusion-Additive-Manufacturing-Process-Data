@@ -1,0 +1,39 @@
+{
+  "template_id": "prusa_mk3s",
+  "extends": "_base_prusaslicer",
+  "description": "Original Prusa i3 MK3S / MK3S+ (8-bit Einsy board, Marlin-based Prusa firmware), typically monitored through OctoPrint (used in the paper's image-comparison use case with Octolapse).",
+  "version": "1.0",
+  "asset": {
+    "asset_type": "MEX machine",
+    "manufacturer": "Prusa Research",
+    "model": "Original Prusa i3 MK3S+",
+    "firmware": "Prusa-Firmware (Marlin 1.x based)",
+    "kinematics": "cartesian (bed slinger)",
+    "build_volume_mm": [250, 210, 210],
+    "default_nozzle_diameter_mm": 0.4,
+    "internal_sensors": ["hotend thermistor", "bed thermistor", "PINDA probe (temperature compensated)", "filament sensor (IR)"],
+    "monitoring_interface": "OctoPrint (USB serial)"
+  },
+  "match": {
+    "gcode":  {"printer_model": ["MK3S", "MK3SMMU2S", "MK3S+", "MK3", "MK3SMMU3"]},
+    "3mf":    {"printer_model": ["MK3S", "MK3SMMU2S", "MK3S+", "MK3", "MK3SMMU3"]},
+    "timeseries": {"columns_include": ["tool0_actual", "bed_actual"]}
+  },
+  "machine_config": {
+    "_comment": "Machine specific behaviour (paper, section 6.1): systematic offsets and calibration functions per instance. Values here are neutral defaults; set real values when deriving an instance dictionary.",
+    "offsets": {"z_offset_mm": 0.0, "pinda_temperature_compensation": true},
+    "calibration": {
+      "sensor.nozzle_temperature": {"scale": 1.0, "offset": 0.0},
+      "sensor.bed_temperature":    {"scale": 1.0, "offset": 0.0}
+    }
+  },
+  "mappings": {
+    "timeseries": {
+      "__time__":     {"source": ["time", "timestamp", "epoch"], "unit": "epoch_s"},
+      "tool0_actual": {"target": "sensor.nozzle_temperature", "unit": "degC"},
+      "tool0_target": {"target": "sensor.nozzle_temperature_target", "unit": "degC"},
+      "bed_actual":   {"target": "sensor.bed_temperature", "unit": "degC"},
+      "bed_target":   {"target": "sensor.bed_temperature_target", "unit": "degC"}
+    }
+  }
+}

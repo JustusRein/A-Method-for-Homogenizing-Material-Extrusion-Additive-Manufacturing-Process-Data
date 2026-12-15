@@ -1,0 +1,46 @@
+{
+  "template_id": "prusa_core_one",
+  "extends": "_base_prusaslicer",
+  "description": "Prusa CORE One (enclosed CoreXY, Prusa-Firmware-Buddy, chamber temperature sensor), monitored via PrusaLink / Prusa Connect.",
+  "version": "1.0",
+  "asset": {
+    "asset_type": "MEX machine",
+    "manufacturer": "Prusa Research",
+    "model": "Prusa CORE One",
+    "firmware": "Prusa-Firmware-Buddy",
+    "kinematics": "CoreXY (enclosed)",
+    "build_volume_mm": [250, 220, 270],
+    "default_nozzle_diameter_mm": 0.4,
+    "internal_sensors": ["hotend thermistor", "bed thermistor", "chamber thermistor", "load cell", "filament sensor", "fan RPM sensors"],
+    "monitoring_interface": "PrusaLink / Prusa Connect"
+  },
+  "match": {
+    "gcode":  {"printer_model": ["COREONE", "COREONEMMU3", "COREONEL"]},
+    "bgcode": {"printer_model": ["COREONE", "COREONEMMU3", "COREONEL"]},
+    "3mf":    {"printer_model": ["COREONE", "COREONEMMU3", "COREONEL"]},
+    "timeseries": {"columns_include": ["temp_nozzle", "temp_chamber"]}
+  },
+  "machine_config": {
+    "_comment": "Systematic offsets and calibration functions of this machine type; override per machine instance.",
+    "offsets": {"z_offset_mm": 0.0},
+    "calibration": {
+      "sensor.nozzle_temperature":  {"scale": 1.0, "offset": 0.0},
+      "sensor.bed_temperature":     {"scale": 1.0, "offset": 0.0},
+      "sensor.chamber_temperature": {"scale": 1.0, "offset": 0.0}
+    }
+  },
+  "mappings": {
+    "timeseries": {
+      "__time__":      {"source": ["time", "timestamp"], "unit": "epoch_s"},
+      "temp_nozzle":   {"target": "sensor.nozzle_temperature", "unit": "degC"},
+      "target_nozzle": {"target": "sensor.nozzle_temperature_target", "unit": "degC"},
+      "temp_bed":      {"target": "sensor.bed_temperature", "unit": "degC"},
+      "target_bed":    {"target": "sensor.bed_temperature_target", "unit": "degC"},
+      "temp_chamber":  {"target": "sensor.chamber_temperature", "unit": "degC"},
+      "axis_x":        {"target": "sensor.position_x", "unit": "mm"},
+      "axis_y":        {"target": "sensor.position_y", "unit": "mm"},
+      "axis_z":        {"target": "sensor.position_z", "unit": "mm"},
+      "speed":         {"target": "sensor.print_speed_factor", "unit": "%"}
+    }
+  }
+}

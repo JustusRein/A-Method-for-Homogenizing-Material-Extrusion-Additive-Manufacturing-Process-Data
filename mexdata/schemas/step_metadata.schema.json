@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mexdata.step_metadata",
+  "title": "Standardized metadata file of one process step of one AM job (Fig. 1 / Fig. 3)",
+  "type": "object",
+  "required": [
+    "schema",
+    "job_id",
+    "process_step",
+    "process_step_name",
+    "generated_at",
+    "datasets"
+  ],
+  "properties": {
+    "schema": {
+      "const": "mexdata.step_metadata"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "job_id": {
+      "type": "string"
+    },
+    "machine_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "plant_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "process_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "process_step": {
+      "type": "string"
+    },
+    "process_step_name": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "activities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "activity",
+          "twin"
+        ],
+        "properties": {
+          "activity": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "twin": {
+            "enum": [
+              "digital",
+              "physical"
+            ]
+          }
+        }
+      }
+    },
+    "datasets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "dataset_id",
+          "file_name",
+          "data_type",
+          "sha256"
+        ],
+        "properties": {
+          "dataset_id": {
+            "type": "string"
+          },
+          "file_name": {
+            "type": "string"
+          },
+          "data_type": {
+            "type": "string"
+          },
+          "activity": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "standardized_file": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "metadata": {
+            "type": "object"
+          },
+          "verification": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object"
+    }
+  }
+}

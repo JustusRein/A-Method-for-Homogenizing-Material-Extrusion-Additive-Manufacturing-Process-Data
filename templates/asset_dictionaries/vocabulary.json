@@ -1,0 +1,812 @@
+{
+  "description": "Harmonized vocabulary (target tags) for MEX AM process data. Every asset dictionary maps its source tags onto these names and units. 'compact': true marks the tags that are copied into the lightweight ML metadata document of each dataset (paper, section 6.3: printer type, print duration, filament type, filament consumption, ...). Names follow the concepts of the AM-CDD where possible.",
+  "version": "1.0",
+  "tags": {
+    "slicer.name": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Slicing software"
+    },
+    "slicer.version": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Slicer version"
+    },
+    "slicer.slicing_date": {
+      "unit": null,
+      "type": "string",
+      "compact": false,
+      "description": "ISO 8601 date/time of slicing"
+    },
+    "machine.model": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Machine model / printer type as reported by the source"
+    },
+    "machine.profile": {
+      "unit": null,
+      "type": "string",
+      "compact": false,
+      "description": "Printer profile name in the slicer"
+    },
+    "machine.nozzle_diameter": {
+      "unit": "mm",
+      "type": "number",
+      "compact": true,
+      "description": "Nozzle diameter"
+    },
+    "machine.gcode_flavor": {
+      "unit": null,
+      "type": "string",
+      "compact": false,
+      "description": "Firmware / G-code dialect"
+    },
+    "machine.max_print_height": {
+      "unit": "mm",
+      "type": "number",
+      "compact": false,
+      "description": "Maximum build height"
+    },
+    "machine.bed_shape": {
+      "unit": null,
+      "type": "string",
+      "compact": false,
+      "description": "Printable area polygon (slicer notation)"
+    },
+    "machine.nozzle_type": {
+      "unit": null,
+      "type": "string",
+      "compact": false,
+      "description": "Nozzle material / type"
+    },
+    "material.type": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Filament material type (PLA, PETG, ...)"
+    },
+    "material.profile": {
+      "unit": null,
+      "type": "string",
+      "compact": false,
+      "description": "Filament profile name"
+    },
+    "material.diameter": {
+      "unit": "mm",
+      "type": "number",
+      "compact": false,
+      "description": "Filament diameter"
+    },
+    "material.density": {
+      "unit": "g/cm3",
+      "type": "number",
+      "compact": false,
+      "description": "Filament density"
+    },
+    "material.cost_per_kg": {
+      "unit": null,
+      "type": "number",
+      "compact": false,
+      "description": "Filament cost per kg (currency of the slicer profile)"
+    },
+    "material.color": {
+      "unit": null,
+      "type": "string",
+      "compact": false,
+      "description": "Filament colour (hex)"
+    },
+    "process.profile": {
+      "unit": null,
+      "type": "string",
+      "compact": false,
+      "description": "Print / process profile name"
+    },
+    "process.layer_height": {
+      "unit": "mm",
+      "type": "number",
+      "compact": true,
+      "description": "Layer height"
+    },
+    "process.first_layer_height": {
+      "unit": "mm",
+      "type": "number",
+      "compact": false,
+      "description": "First layer height"
+    },
+    "process.infill_density": {
+      "unit": "fraction",
+      "type": "number",
+      "compact": true,
+      "description": "Sparse infill density (0..1)"
+    },
+    "process.infill_pattern": {
+      "unit": null,
+      "type": "string",
+      "compact": false,
+      "description": "Sparse infill pattern"
+    },
+    "process.perimeters": {
+      "unit": null,
+      "type": "number",
+      "compact": false,
+      "description": "Number of perimeters / wall loops"
+    },
+    "process.top_layers": {
+      "unit": null,
+      "type": "number",
+      "compact": false,
+      "description": "Number of top solid layers"
+    },
+    "process.bottom_layers": {
+      "unit": null,
+      "type": "number",
+      "compact": false,
+      "description": "Number of bottom solid layers"
+    },
+    "process.nozzle_temperature": {
+      "unit": "degC",
+      "type": "number",
+      "compact": true,
+      "description": "Nozzle temperature (other layers)"
+    },
+    "process.nozzle_temperature_first_layer": {
+      "unit": "degC",
+      "type": "number",
+      "compact": false,
+      "description": "Nozzle temperature first layer"
+    },
+    "process.bed_temperature": {
+      "unit": "degC",
+      "type": "number",
+      "compact": true,
+      "description": "Bed temperature (other layers)"
+    },
+    "process.bed_temperature_first_layer": {
+      "unit": "degC",
+      "type": "number",
+      "compact": false,
+      "description": "Bed temperature first layer"
+    },
+    "process.outer_wall_speed": {
+      "unit": "mm/s",
+      "type": "number",
+      "compact": false,
+      "description": "External perimeter speed"
+    },
+    "process.perimeter_speed": {
+      "unit": "mm/s",
+      "type": "number",
+      "compact": false,
+      "description": "Perimeter speed"
+    },
+    "process.travel_speed": {
+      "unit": "mm/s",
+      "type": "number",
+      "compact": false,
+      "description": "Travel speed"
+    },
+    "process.retraction_length": {
+      "unit": "mm",
+      "type": "number",
+      "compact": false,
+      "description": "Retraction length"
+    },
+    "process.support_enabled": {
+      "unit": null,
+      "type": "boolean",
+      "compact": true,
+      "description": "Support structures generated"
+    },
+    "process.brim_width": {
+      "unit": "mm",
+      "type": "number",
+      "compact": false,
+      "description": "Brim width"
+    },
+    "process.seam_position": {
+      "unit": null,
+      "type": "string",
+      "compact": false,
+      "description": "Seam placement strategy"
+    },
+    "process.bed_type": {
+      "unit": null,
+      "type": "string",
+      "compact": false,
+      "description": "Build plate type"
+    },
+    "job.estimated_print_duration": {
+      "unit": "s",
+      "type": "number",
+      "compact": true,
+      "description": "Estimated print duration (normal mode)"
+    },
+    "job.estimated_print_duration_silent": {
+      "unit": "s",
+      "type": "number",
+      "compact": false,
+      "description": "Estimated print duration (silent / stealth mode)"
+    },
+    "job.filament_used_length": {
+      "unit": "mm",
+      "type": "number",
+      "compact": true,
+      "description": "Filament consumption (length)"
+    },
+    "job.filament_used_volume": {
+      "unit": "cm3",
+      "type": "number",
+      "compact": false,
+      "description": "Filament consumption (volume)"
+    },
+    "job.filament_used_mass": {
+      "unit": "g",
+      "type": "number",
+      "compact": true,
+      "description": "Filament consumption (mass)"
+    },
+    "job.filament_cost": {
+      "unit": null,
+      "type": "number",
+      "compact": false,
+      "description": "Filament cost of the job"
+    },
+    "job.layer_count": {
+      "unit": null,
+      "type": "number",
+      "compact": true,
+      "description": "Number of layers"
+    },
+    "job.max_z": {
+      "unit": "mm",
+      "type": "number",
+      "compact": true,
+      "description": "Maximum Z height of the job"
+    },
+    "cad.triangle_count": {
+      "unit": null,
+      "type": "number",
+      "compact": true,
+      "description": "Mesh triangle count"
+    },
+    "cad.bbox_size_x": {
+      "unit": "mm",
+      "type": "number",
+      "compact": true,
+      "description": "Bounding box X"
+    },
+    "cad.bbox_size_y": {
+      "unit": "mm",
+      "type": "number",
+      "compact": true,
+      "description": "Bounding box Y"
+    },
+    "cad.bbox_size_z": {
+      "unit": "mm",
+      "type": "number",
+      "compact": true,
+      "description": "Bounding box Z"
+    },
+    "cad.volume": {
+      "unit": "cm3",
+      "type": "number",
+      "compact": true,
+      "description": "Mesh volume"
+    },
+    "image.width": {
+      "unit": "px",
+      "type": "number",
+      "compact": true,
+      "description": "Image width"
+    },
+    "image.height": {
+      "unit": "px",
+      "type": "number",
+      "compact": true,
+      "description": "Image height"
+    },
+    "image.format": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Image file format"
+    },
+    "image.frame_index": {
+      "unit": null,
+      "type": "number",
+      "compact": true,
+      "description": "Index of the layer image within its series"
+    },
+    "image.camera_model": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Camera model (EXIF)"
+    },
+    "plan.job_count": {"unit": null, "type": "number", "compact": true, "description": "Number of jobs scheduled by a production plan"},
+    "plan.job_id": {"unit": null, "type": "string", "compact": false, "description": "Production plan column: job id"},
+    "plan.machine_id": {"unit": null, "type": "string", "compact": false, "description": "Production plan column: machine the job is planned on"},
+    "plan.scheduled_start": {"unit": null, "type": "string", "compact": false, "description": "Production plan column: scheduled start (ISO 8601, UTC)"},
+    "plan.quantity": {"unit": null, "type": "number", "compact": false, "description": "Production plan column: number of parts"},
+    "plan.description": {"unit": null, "type": "string", "compact": false, "description": "Production plan column: part / order description"},
+    "timeseries.row_count": {
+      "unit": null,
+      "type": "number",
+      "compact": true,
+      "description": "Number of samples"
+    },
+    "timeseries.channels": {
+      "unit": null,
+      "type": "list",
+      "compact": true,
+      "description": "Harmonized channel names"
+    },
+    "sensor.time": {
+      "unit": "s",
+      "type": "number",
+      "compact": false,
+      "description": "Time since start of the recording"
+    },
+    "sensor.timestamp": {
+      "unit": null,
+      "type": "string",
+      "compact": false,
+      "description": "Absolute timestamp (ISO 8601, UTC)"
+    },
+    "sensor.nozzle_temperature": {
+      "unit": "degC",
+      "type": "number",
+      "compact": false,
+      "description": "Measured nozzle temperature"
+    },
+    "sensor.nozzle_temperature_target": {
+      "unit": "degC",
+      "type": "number",
+      "compact": false,
+      "description": "Nozzle temperature set point"
+    },
+    "sensor.bed_temperature": {
+      "unit": "degC",
+      "type": "number",
+      "compact": false,
+      "description": "Measured bed temperature"
+    },
+    "sensor.bed_temperature_target": {
+      "unit": "degC",
+      "type": "number",
+      "compact": false,
+      "description": "Bed temperature set point"
+    },
+    "sensor.chamber_temperature": {
+      "unit": "degC",
+      "type": "number",
+      "compact": false,
+      "description": "Measured chamber temperature"
+    },
+    "sensor.ambient_temperature": {
+      "unit": "degC",
+      "type": "number",
+      "compact": false,
+      "description": "Ambient temperature (external sensor)"
+    },
+    "sensor.ambient_humidity": {
+      "unit": "fraction",
+      "type": "number",
+      "compact": false,
+      "description": "Relative humidity (external sensor)"
+    },
+    "sensor.power": {
+      "unit": "W",
+      "type": "number",
+      "compact": false,
+      "description": "Electrical power consumption"
+    },
+    "sensor.fan_speed": {
+      "unit": "fraction",
+      "type": "number",
+      "compact": false,
+      "description": "Part cooling fan speed (0..1)"
+    },
+    "sensor.print_speed_factor": {
+      "unit": "fraction",
+      "type": "number",
+      "compact": false,
+      "description": "Feed rate override"
+    },
+    "sensor.position_x": {
+      "unit": "mm",
+      "type": "number",
+      "compact": false,
+      "description": "Tool head position X"
+    },
+    "sensor.position_y": {
+      "unit": "mm",
+      "type": "number",
+      "compact": false,
+      "description": "Tool head position Y"
+    },
+    "sensor.position_z": {
+      "unit": "mm",
+      "type": "number",
+      "compact": false,
+      "description": "Tool head position Z"
+    },
+    "sensor.extruder_position": {
+      "unit": "mm",
+      "type": "number",
+      "compact": false,
+      "description": "Extruder (E axis) position"
+    },
+    "sensor.feedrate": {
+      "unit": "mm/s",
+      "type": "number",
+      "compact": false,
+      "description": "Current feed rate"
+    },
+    "sensor.layer": {
+      "unit": null,
+      "type": "number",
+      "compact": false,
+      "description": "Current layer number"
+    },
+    "sensor.layer_height": {
+      "unit": "mm",
+      "type": "number",
+      "compact": false,
+      "description": "Current layer Z height"
+    },
+    "sensor.snapshot_index": {
+      "unit": null,
+      "type": "number",
+      "compact": false,
+      "description": "Index of the layer image"
+    },
+    "sensor.snapshot_file": {
+      "unit": null,
+      "type": "string",
+      "compact": false,
+      "description": "File name of the layer image"
+    },
+    "job.start_time": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Actual job start (ISO 8601, UTC)"
+    },
+    "job.end_time": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Actual job end (ISO 8601, UTC)"
+    },
+    "job.end_state": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Job end state (COMPLETED, FAILED, CANCELLED)"
+    },
+    "job.gcode_file_name": {
+      "unit": null,
+      "type": "string",
+      "compact": false,
+      "description": "Name of the executed G-code file"
+    },
+    "machine.id": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Machine (asset instance) id"
+    },
+    "machine.manufacturer": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Machine manufacturer"
+    },
+    "machine.firmware": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Firmware / firmware version of the machine instance"
+    },
+    "machine.last_maintenance": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Date of the last maintenance of the machine before the dataset was recorded (ISO 8601)"
+    },
+    "job.print_success": {
+      "unit": null,
+      "type": "boolean",
+      "compact": true,
+      "description": "Print job finished successfully (end state COMPLETED and no rejecting inspection)"
+    },
+    "image.role": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "observation (camera), reference (rendered from G-code), annotated (detector overlay), part photo"
+    },
+    "image.layer_index": {
+      "unit": null,
+      "type": "number",
+      "compact": true,
+      "description": "Zero-based layer index the image belongs to"
+    },
+    "image.z_height": {
+      "unit": "mm",
+      "type": "number",
+      "compact": true,
+      "description": "Z height of the layer at capture"
+    },
+    "image.captured_at": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Capture timestamp (ISO 8601, UTC)"
+    },
+    "image.camera_id": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Camera (external physical sensor) id"
+    },
+    "image.camera_position_x": {
+      "unit": "mm",
+      "type": "number",
+      "compact": true,
+      "description": "Camera position in the build plate frame, X"
+    },
+    "image.camera_position_y": {
+      "unit": "mm",
+      "type": "number",
+      "compact": true,
+      "description": "Camera position in the build plate frame, Y"
+    },
+    "image.camera_position_z": {
+      "unit": "mm",
+      "type": "number",
+      "compact": true,
+      "description": "Camera position in the build plate frame, Z"
+    },
+    "image.camera_pose_status": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Status of the camera pose estimation (accepted / rejected)"
+    },
+    "image.reference_image": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "File name of the rendered reference image used for comparison"
+    },
+    "image.defect": {
+      "unit": null,
+      "type": "boolean",
+      "compact": true,
+      "description": "At least one defect detected / labelled in the image"
+    },
+    "image.defects": {"unit": null, "type": "list", "compact": true, "description": "Defects of the image: harmonized type, position as bounding box [x1, y1, x2, y2] in px of the original image, confidence, source (model / manual)"},
+    "image.defect_classes": {
+      "unit": null,
+      "type": "list",
+      "compact": true,
+      "description": "Harmonized defect types present in the image"
+    },
+    "image.defect_count": {
+      "unit": null,
+      "type": "number",
+      "compact": true,
+      "description": "Number of detected / labelled defects"
+    },
+    "image.max_defect_confidence": {
+      "unit": "fraction",
+      "type": "number",
+      "compact": true,
+      "description": "Highest detection confidence"
+    },
+    "image.print_success": {
+      "unit": null,
+      "type": "boolean",
+      "compact": true,
+      "description": "The print job the image belongs to finished successfully"
+    },
+    "annotation.type": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Annotation file type (detections, capture, camera_pose, camera_profile, image_label)"
+    },
+    "annotation.entry_count": {
+      "unit": null,
+      "type": "number",
+      "compact": true,
+      "description": "Number of annotated images in the file"
+    },
+    "camera.model": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Camera model"
+    },
+    "camera.serial": {
+      "unit": null,
+      "type": "string",
+      "compact": false,
+      "description": "Camera serial number"
+    },
+    "camera.width": {
+      "unit": "px",
+      "type": "number",
+      "compact": true,
+      "description": "Calibrated image width"
+    },
+    "camera.height": {
+      "unit": "px",
+      "type": "number",
+      "compact": true,
+      "description": "Calibrated image height"
+    },
+    "camera.distortion_model": {
+      "unit": null,
+      "type": "string",
+      "compact": false,
+      "description": "Distortion model of the intrinsic calibration"
+    },
+    "document.format": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Document format (pdf, docx, xlsx, pptx)"
+    },
+    "document.title": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Document title"
+    },
+    "document.author": {
+      "unit": null,
+      "type": "string",
+      "compact": false,
+      "description": "Document author"
+    },
+    "document.created": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Creation date (ISO 8601)"
+    },
+    "document.modified": {
+      "unit": null,
+      "type": "string",
+      "compact": false,
+      "description": "Last modification date (ISO 8601)"
+    },
+    "document.page_count": {
+      "unit": null,
+      "type": "number",
+      "compact": true,
+      "description": "Number of pages"
+    },
+    "document.word_count": {
+      "unit": null,
+      "type": "number",
+      "compact": false,
+      "description": "Number of words"
+    },
+    "document.slide_count": {
+      "unit": null,
+      "type": "number",
+      "compact": false,
+      "description": "Number of slides"
+    },
+    "document.sheet_count": {
+      "unit": null,
+      "type": "number",
+      "compact": false,
+      "description": "Number of worksheets"
+    },
+    "scan.point_count": {
+      "unit": null,
+      "type": "number",
+      "compact": true,
+      "description": "Number of points / vertices"
+    },
+    "scan.face_count": {
+      "unit": null,
+      "type": "number",
+      "compact": true,
+      "description": "Number of faces"
+    },
+    "scan.bbox_size_x": {
+      "unit": "mm",
+      "type": "number",
+      "compact": true,
+      "description": "Bounding box X"
+    },
+    "scan.bbox_size_y": {
+      "unit": "mm",
+      "type": "number",
+      "compact": true,
+      "description": "Bounding box Y"
+    },
+    "scan.bbox_size_z": {
+      "unit": "mm",
+      "type": "number",
+      "compact": true,
+      "description": "Bounding box Z"
+    },
+    "video.duration": {
+      "unit": "s",
+      "type": "number",
+      "compact": true,
+      "description": "Video duration"
+    },
+    "video.width": {
+      "unit": "px",
+      "type": "number",
+      "compact": true,
+      "description": "Video width"
+    },
+    "video.height": {
+      "unit": "px",
+      "type": "number",
+      "compact": true,
+      "description": "Video height"
+    },
+    "config.parameter_count": {
+      "unit": null,
+      "type": "number",
+      "compact": false,
+      "description": "Number of parameters in a configuration file"
+    },
+    "log.line_count": {
+      "unit": null,
+      "type": "number",
+      "compact": true,
+      "description": "Number of log lines"
+    },
+    "log.first_timestamp": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "First timestamp in the log"
+    },
+    "log.last_timestamp": {
+      "unit": null,
+      "type": "string",
+      "compact": true,
+      "description": "Last timestamp in the log"
+    },
+    "log.error_count": {
+      "unit": null,
+      "type": "number",
+      "compact": true,
+      "description": "Number of ERROR entries"
+    },
+    "log.warning_count": {
+      "unit": null,
+      "type": "number",
+      "compact": true,
+      "description": "Number of WARN entries"
+    }
+  },
+  "defect_types": {
+    "under_extrusion": "Too little material deposited (gaps, thin walls)",
+    "over_extrusion": "Too much material deposited (blobs, rough surfaces)",
+    "stringing": "Thin strings of material between separate parts of the layer",
+    "ringing": "Ghosting / ripples after sharp corners caused by vibration",
+    "layer_shift": "Horizontal offset of layers against each other",
+    "warping": "Corners or edges lift from the build plate",
+    "spaghetti": "Detached print, extrusion into free air",
+    "crack": "Layer separation / delamination",
+    "blob": "Local material accumulation",
+    "missing_material": "Material missing compared with the reference",
+    "other": "Any other deviation"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "template_id": "generic_cura_marlin",
+  "extends": "_base_cura",
+  "description": "Starting point for any Marlin-based MEX machine sliced with UltiMaker Cura (e.g. Creality Ender-3 series). Copy this file, set 'asset' and 'match' to the concrete machine and add machine specific mappings.",
+  "version": "1.0",
+  "asset": {
+    "asset_type": "MEX machine",
+    "manufacturer": "generic",
+    "model": "Marlin based MEX printer",
+    "firmware": "Marlin 2.x",
+    "kinematics": "cartesian",
+    "monitoring_interface": "OctoPrint (USB serial)"
+  },
+  "match": {
+    "gcode": {},
+    "timeseries": {"columns_include": ["tool0_actual", "bed_actual"]}
+  },
+  "machine_config": {
+    "offsets": {"z_offset_mm": 0.0},
+    "calibration": {}
+  },
+  "mappings": {
+    "timeseries": {
+      "__time__":     {"source": ["time", "timestamp"], "unit": "epoch_s"},
+      "tool0_actual": {"target": "sensor.nozzle_temperature", "unit": "degC"},
+      "tool0_target": {"target": "sensor.nozzle_temperature_target", "unit": "degC"},
+      "bed_actual":   {"target": "sensor.bed_temperature", "unit": "degC"},
+      "bed_target":   {"target": "sensor.bed_temperature_target", "unit": "degC"}
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "template_id": "bambu_lab_a1",
+  "extends": "_base_orcaslicer",
+  "description": "Bambu Lab A1 (bed slinger), sliced with OrcaSlicer or Bambu Studio, telemetry via the printer's MQTT report. Included because the repository's example data contains the same part sliced for a Prusa MK4 (PrusaSlicer) and a Bambu Lab A1 (OrcaSlicer).",
+  "version": "1.0",
+  "asset": {
+    "asset_type": "MEX machine",
+    "manufacturer": "Bambu Lab",
+    "model": "Bambu Lab A1",
+    "firmware": "Bambu Lab firmware",
+    "kinematics": "cartesian (bed slinger)",
+    "build_volume_mm": [
+      256,
+      256,
+      256
+    ],
+    "default_nozzle_diameter_mm": 0.4,
+    "internal_sensors": [
+      "hotend thermistor",
+      "bed thermistor",
+      "nozzle-mounted eddy/force sensors",
+      "filament runout sensor"
+    ],
+    "monitoring_interface": "MQTT (LAN mode) / Bambu Cloud"
+  },
+  "match": {
+    "gcode": {
+      "printer_model": [
+        "Bambu Lab A1"
+      ]
+    },
+    "3mf": {
+      "printer_model": [
+        "Bambu Lab A1"
+      ]
+    },
+    "timeseries": {
+      "columns_include": [
+        "nozzle_temper",
+        "bed_temper"
+      ]
+    }
+  },
+  "machine_config": {
+    "_comment": "Systematic offsets and calibration functions of this machine type; override per machine instance.",
+    "offsets": {
+      "z_offset_mm": 0.0
+    },
+    "calibration": {
+      "sensor.nozzle_temperature": {
+        "scale": 1.0,
+        "offset": 0.0
+      },
+      "sensor.bed_temperature": {
+        "scale": 1.0,
+        "offset": 0.0
+      }
+    }
+  },
+  "mappings": {
+    "timeseries": {
+      "__time__": {
+        "source": [
+          "time",
+          "timestamp"
+        ],
+        "unit": "epoch_s"
+      },
+      "nozzle_temper": {
+        "target": "sensor.nozzle_temperature",
+        "unit": "degC"
+      },
+      "nozzle_target_temper": {
+        "target": "sensor.nozzle_temperature_target",
+        "unit": "degC"
+      },
+      "bed_temper": {
+        "target": "sensor.bed_temperature",
+        "unit": "degC"
+      },
+      "bed_target_temper": {
+        "target": "sensor.bed_temperature_target",
+        "unit": "degC"
+      },
+      "spd_mag": {
+        "target": "sensor.print_speed_factor",
+        "unit": "%"
+      }
+    }
+  }
+}

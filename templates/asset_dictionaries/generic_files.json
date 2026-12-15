@@ -1,0 +1,107 @@
+{
+  "template_id": "generic_files",
+  "description": "Asset independent fallback mapping for file types whose tags do not depend on the machine (STL meshes, 3D scans, images, videos, documents, logs, configuration files, generic tables).",
+  "version": "1.0",
+  "asset": {
+    "asset_type": "generic"
+  },
+  "match": {
+    "stl": {},
+    "image": {},
+    "timeseries": {},
+    "document": {},
+    "scan": {},
+    "video": {},
+    "machine_log": {},
+    "config": {}
+  },
+  "priority": -1,
+  "machine_config": {
+    "offsets": {},
+    "calibration": {}
+  },
+  "mappings": {
+    "stl": {
+      "triangle_count": "cad.triangle_count",
+      "bbox_size_x": {
+        "target": "cad.bbox_size_x",
+        "unit": "mm"
+      },
+      "bbox_size_y": {
+        "target": "cad.bbox_size_y",
+        "unit": "mm"
+      },
+      "bbox_size_z": {
+        "target": "cad.bbox_size_z",
+        "unit": "mm"
+      },
+      "mesh_volume_mm3": {
+        "target": "cad.volume",
+        "unit": "mm3"
+      }
+    },
+    "image": {
+      "image_width": "image.width",
+      "image_height": "image.height",
+      "image_format": "image.format",
+      "frame_index": "image.frame_index",
+      "exif/Model": "image.camera_model"
+    },
+    "timeseries": {
+      "__time__": {
+        "source": [
+          "time",
+          "timestamp",
+          "Time",
+          "Timestamp"
+        ],
+        "unit": "auto"
+      }
+    },
+    "document": {
+      "document_format": "document.format",
+      "title": "document.title",
+      "author": "document.author",
+      "created": "document.created",
+      "modified": "document.modified",
+      "page_count": "document.page_count",
+      "word_count": "document.word_count",
+      "slide_count": "document.slide_count",
+      "sheet_count": "document.sheet_count"
+    },
+    "scan": {
+      "vertex_count": "scan.point_count",
+      "face_count": "scan.face_count",
+      "bbox_size_x": {
+        "target": "scan.bbox_size_x",
+        "unit": "mm"
+      },
+      "bbox_size_y": {
+        "target": "scan.bbox_size_y",
+        "unit": "mm"
+      },
+      "bbox_size_z": {
+        "target": "scan.bbox_size_z",
+        "unit": "mm"
+      }
+    },
+    "video": {
+      "duration_s": {
+        "target": "video.duration",
+        "unit": "s"
+      },
+      "video_width": "video.width",
+      "video_height": "video.height"
+    },
+    "machine_log": {
+      "line_count": "log.line_count",
+      "first_timestamp": "log.first_timestamp",
+      "last_timestamp": "log.last_timestamp",
+      "log_levels/ERROR": "log.error_count",
+      "log_levels/WARN": "log.warning_count"
+    },
+    "config": {
+      "parameter_count": "config.parameter_count"
+    }
+  }
+}

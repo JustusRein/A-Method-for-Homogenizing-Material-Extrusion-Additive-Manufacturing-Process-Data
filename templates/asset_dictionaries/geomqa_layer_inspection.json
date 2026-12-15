@@ -1,0 +1,44 @@
+{
+  "template_id": "geomqa_layer_inspection",
+  "description": "Results of the in-situ image comparison (paper, section 6.4): layer images of the physical process compared with reference images rendered from the G-code (Blender) by a YOLO detector, as produced by the geometric QA of the AI2SB project / the GeometricInspection capability of the factory twin. The detector's class names are mapped onto the harmonized defect types of the vocabulary.",
+  "version": "1.0",
+  "asset": {
+    "asset_type": "software (digital twin service)",
+    "manufacturer": "TU Darmstadt PLCM / AI2SB",
+    "model": "Digital-twin based geometric QA for MEX AM (YOLO-Seg, 4 defect classes)"
+  },
+  "match": {
+    "annotation": {"annotation_type": ["detections", "capture", "camera_pose", "camera_profile", "image_label"]}
+  },
+  "machine_config": {"offsets": {}, "calibration": {}},
+  "value_maps": {
+    "defect_type": {
+      "underextrusion": "under_extrusion",
+      "under_extrusion": "under_extrusion",
+      "under-extrusion": "under_extrusion",
+      "overextrusion": "over_extrusion",
+      "over_extrusion": "over_extrusion",
+      "stringing": "stringing",
+      "ringing": "ringing",
+      "ghosting": "ringing",
+      "layer_shift": "layer_shift",
+      "layer shift": "layer_shift",
+      "warping": "warping",
+      "spaghetti": "spaghetti",
+      "crack": "crack",
+      "wear": "other",
+      "defect": "other"
+    }
+  },
+  "mappings": {
+    "annotation": {
+      "annotation_type":  "annotation.type",
+      "entry_count":      "annotation.entry_count",
+      "model":            "camera.model",
+      "serial":           "camera.serial",
+      "width":            "camera.width",
+      "height":           "camera.height",
+      "distortion_model": "camera.distortion_model"
+    }
+  }
+}

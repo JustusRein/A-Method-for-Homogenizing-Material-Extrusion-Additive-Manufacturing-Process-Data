@@ -1,0 +1,503 @@
+{
+  "description": "MEX AM process model of the paper (Fig. 1, based on Zomer et al. 2025): process steps, activities of the digital and the physical MEX AM process twin, and the data types with their file formats. Every ingested dataset is assigned to a data type and thereby to an activity and a process step. File formats that belong to several data types are resolved by 'keywords' in the file name, by the explicit data type given at ingestion, or by the first data type listed for the format (marked as inferred).",
+  "version": "1.0",
+  "process_steps": {
+    "1": {
+      "name": "design optimization and modeling"
+    },
+    "2": {
+      "name": "pre-processing"
+    },
+    "2.1": {
+      "name": "nesting",
+      "parent": "2"
+    },
+    "2.2": {
+      "name": "generation of support structure",
+      "parent": "2"
+    },
+    "2.3": {
+      "name": "setting process parameters",
+      "parent": "2"
+    },
+    "2.4": {
+      "name": "manufacturing programm generation",
+      "parent": "2"
+    },
+    "3": {
+      "name": "production scheduling"
+    },
+    "4": {
+      "name": "machine and process monitoring"
+    },
+    "5": {
+      "name": "machine troubleshooting/maintenance"
+    },
+    "6": {
+      "name": "post processing"
+    },
+    "7": {
+      "name": "part quality inspection"
+    },
+    "8": {
+      "name": "process documentation"
+    }
+  },
+  "activities": {
+    "define_product_requirements": {
+      "name": "define product requirements",
+      "twin": "digital",
+      "step": "1"
+    },
+    "create_cad_model": {
+      "name": "create and optimize CAD model",
+      "twin": "digital",
+      "step": "1"
+    },
+    "perform_nesting": {
+      "name": "perform nesting process",
+      "twin": "digital",
+      "step": "2.1"
+    },
+    "generate_support": {
+      "name": "generate support structure",
+      "twin": "digital",
+      "step": "2.2"
+    },
+    "set_process_parameters": {
+      "name": "set slicing/process parameters",
+      "twin": "digital",
+      "step": "2.3"
+    },
+    "create_manufacturing_program": {
+      "name": "create manufacturing programm",
+      "twin": "digital",
+      "step": "2.4"
+    },
+    "schedule_production": {
+      "name": "schedule production",
+      "twin": "digital",
+      "step": "3"
+    },
+    "start_job": {
+      "name": "start additive manufacturing job",
+      "twin": "physical",
+      "step": "4"
+    },
+    "save_sensor_data": {
+      "name": "save machine sensor data",
+      "twin": "physical",
+      "step": "4"
+    },
+    "virtual_in_situ_monitoring": {
+      "name": "virtual (in situ) process monitoring",
+      "twin": "digital",
+      "step": "4"
+    },
+    "inspect_virtual_part_quality": {
+      "name": "inspect virtual (in situ) part quality",
+      "twin": "digital",
+      "step": "4"
+    },
+    "end_job": {
+      "name": "end additive manufacturing job",
+      "twin": "physical",
+      "step": "4"
+    },
+    "perform_maintenance": {
+      "name": "perform machine maintenance",
+      "twin": "physical",
+      "step": "5"
+    },
+    "post_processing": {
+      "name": "carry out post processing",
+      "twin": "physical",
+      "step": "6"
+    },
+    "inspect_physical_part_quality": {
+      "name": "inspect physical part quality",
+      "twin": "physical",
+      "step": "7"
+    },
+    "create_process_documentation": {
+      "name": "create process documentation",
+      "twin": "physical",
+      "step": "8"
+    }
+  },
+  "data_types": {
+    "product_requirements": {
+      "name": "product requirements",
+      "formats": [
+        "pdf",
+        "docx",
+        "xlsx"
+      ],
+      "activity": "define_product_requirements",
+      "keywords": [
+        "requirement",
+        "anforderung",
+        "lastenheft",
+        "specification",
+        "spec"
+      ]
+    },
+    "cad_model": {
+      "name": "CAD models",
+      "formats": [
+        "step",
+        "stp",
+        "stl",
+        "3mf",
+        "amf",
+        "obj",
+        "f3d",
+        "sldprt",
+        "ipt",
+        "fcstd",
+        "scad"
+      ],
+      "activity": "create_cad_model",
+      "keywords": [
+        "cad",
+        "model",
+        "design"
+      ]
+    },
+    "nesting": {
+      "name": "nesting",
+      "formats": [
+        "3mf"
+      ],
+      "activity": "perform_nesting",
+      "keywords": [
+        "nesting",
+        "plate",
+        "arrange"
+      ]
+    },
+    "support_structure": {
+      "name": "support structure",
+      "formats": [
+        "3mf"
+      ],
+      "activity": "generate_support",
+      "keywords": [
+        "support"
+      ]
+    },
+    "process_parameters": {
+      "name": "process parameters",
+      "formats": [
+        "3mf",
+        "ini",
+        "json"
+      ],
+      "activity": "set_process_parameters",
+      "keywords": [
+        "profile",
+        "parameter",
+        "config_bundle",
+        "slicer"
+      ]
+    },
+    "manufacturing_program": {
+      "name": "manufacturing programm",
+      "formats": [
+        "gcode",
+        "gco",
+        "g",
+        "nc",
+        "bgcode"
+      ],
+      "activity": "create_manufacturing_program",
+      "keywords": []
+    },
+    "production_plan": {
+      "name": "production plan",
+      "formats": [
+        "xml",
+        "csv",
+        "xls",
+        "xlsx",
+        "json"
+      ],
+      "activity": "schedule_production",
+      "keywords": [
+        "plan",
+        "schedule",
+        "production",
+        "auftrag",
+        "order"
+      ]
+    },
+    "in_situ_3d_scan": {
+      "name": "3D scans (in situ)",
+      "formats": [
+        "stl",
+        "ply",
+        "obj"
+      ],
+      "activity": "virtual_in_situ_monitoring",
+      "keywords": [
+        "insitu",
+        "in_situ",
+        "layer"
+      ]
+    },
+    "time_series": {
+      "name": "time series data",
+      "formats": [
+        "csv",
+        "txt",
+        "xlsx",
+        "json",
+        "h5",
+        "hdf5",
+        "tsv",
+        "xls"
+      ],
+      "activity": "save_sensor_data",
+      "keywords": [
+        "telemetry",
+        "sensor",
+        "timeseries",
+        "time_series",
+        "temperature",
+        "power",
+        "metadata.csv"
+      ]
+    },
+    "machine_configuration": {
+      "name": "machine configurations",
+      "formats": [
+        "cfg",
+        "ini",
+        "bin",
+        "json"
+      ],
+      "activity": "start_job",
+      "keywords": [
+        "config",
+        "printer",
+        "firmware",
+        "settings",
+        "camera_profile",
+        "camera_settings"
+      ]
+    },
+    "machine_log": {
+      "name": "machine logs",
+      "formats": [
+        "log",
+        "txt",
+        "dat",
+        "csv",
+        "xml",
+        "json"
+      ],
+      "activity": "save_sensor_data",
+      "keywords": [
+        "log",
+        "serial",
+        "octoprint",
+        "events",
+        "timelapse_info"
+      ]
+    },
+    "visual_sensor_data": {
+      "name": "visual sensor data",
+      "formats": [
+        "jpg",
+        "jpeg",
+        "png",
+        "mp4",
+        "tif",
+        "tiff"
+      ],
+      "activity": "virtual_in_situ_monitoring",
+      "keywords": [
+        "layer",
+        "snapshot",
+        "capture",
+        "octolapse",
+        "observation",
+        "timelapse",
+        "frame"
+      ]
+    },
+    "inspection_result": {
+      "name": "in-situ inspection results (image comparison)",
+      "formats": [
+        "json"
+      ],
+      "activity": "inspect_virtual_part_quality",
+      "keywords": [
+        "detections",
+        "pose",
+        "capture",
+        "label"
+      ]
+    },
+    "service_documents": {
+      "name": "service documents",
+      "formats": [
+        "pdf",
+        "docx",
+        "xlsx"
+      ],
+      "activity": "perform_maintenance",
+      "keywords": [
+        "service",
+        "maintenance",
+        "wartung",
+        "manual",
+        "repair"
+      ]
+    },
+    "workplan": {
+      "name": "workplan",
+      "formats": [
+        "pdf",
+        "docx",
+        "pptx"
+      ],
+      "activity": "post_processing",
+      "keywords": [
+        "workplan",
+        "arbeitsplan",
+        "post",
+        "nachbearbeitung"
+      ]
+    },
+    "post_3d_scan": {
+      "name": "3D scans (part)",
+      "formats": [
+        "stl",
+        "ply",
+        "obj",
+        "xyz",
+        "pts",
+        "asc",
+        "dcm"
+      ],
+      "activity": "inspect_physical_part_quality",
+      "keywords": [
+        "scan",
+        "pointcloud",
+        "point_cloud",
+        "ct",
+        "measurement"
+      ]
+    },
+    "measurement_protocol": {
+      "name": "measurement protocols",
+      "formats": [
+        "csv",
+        "txt",
+        "xlsx",
+        "xml",
+        "json"
+      ],
+      "activity": "inspect_physical_part_quality",
+      "keywords": [
+        "measurement",
+        "messprotokoll",
+        "protocol",
+        "cmm",
+        "inspection"
+      ]
+    },
+    "report_certificate": {
+      "name": "reports/certificates",
+      "formats": [
+        "pdf",
+        "docx",
+        "xlsx"
+      ],
+      "activity": "inspect_physical_part_quality",
+      "keywords": [
+        "report",
+        "certificate",
+        "zertifikat",
+        "bericht",
+        "pruef"
+      ]
+    },
+    "visual_data": {
+      "name": "visual data (part)",
+      "formats": [
+        "jpg",
+        "jpeg",
+        "png",
+        "tif",
+        "tiff"
+      ],
+      "activity": "inspect_physical_part_quality",
+      "keywords": [
+        "part",
+        "photo",
+        "inspection",
+        "final"
+      ]
+    },
+    "process_documentation": {
+      "name": "process documentation",
+      "formats": [
+        "pdf",
+        "csv",
+        "docx",
+        "xlsx",
+        "json"
+      ],
+      "activity": "create_process_documentation",
+      "keywords": [
+        "documentation",
+        "dokumentation",
+        "process_doc",
+        "protocol"
+      ]
+    }
+  },
+  "default_data_type_by_format": {
+    "gcode": "manufacturing_program",
+    "gco": "manufacturing_program",
+    "g": "manufacturing_program",
+    "nc": "manufacturing_program",
+    "bgcode": "manufacturing_program",
+    "3mf": "process_parameters",
+    "step": "cad_model",
+    "stp": "cad_model",
+    "stl": "cad_model",
+    "amf": "cad_model",
+    "obj": "cad_model",
+    "ply": "post_3d_scan",
+    "xyz": "post_3d_scan",
+    "pts": "post_3d_scan",
+    "asc": "post_3d_scan",
+    "dcm": "post_3d_scan",
+    "jpg": "visual_sensor_data",
+    "jpeg": "visual_sensor_data",
+    "png": "visual_sensor_data",
+    "tif": "visual_sensor_data",
+    "tiff": "visual_sensor_data",
+    "mp4": "visual_sensor_data",
+    "csv": "time_series",
+    "tsv": "time_series",
+    "h5": "time_series",
+    "hdf5": "time_series",
+    "xlsx": "time_series",
+    "xls": "time_series",
+    "log": "machine_log",
+    "txt": "machine_log",
+    "dat": "machine_log",
+    "cfg": "machine_configuration",
+    "ini": "machine_configuration",
+    "bin": "machine_configuration",
+    "json": "machine_configuration",
+    "xml": "machine_log",
+    "pdf": "process_documentation",
+    "docx": "process_documentation",
+    "pptx": "workplan"
+  }
+}

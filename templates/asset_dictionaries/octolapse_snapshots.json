@@ -1,0 +1,86 @@
+{
+  "template_id": "octolapse_snapshots",
+  "description": "OctoPrint plugin Octolapse (layer-wise camera snapshots, paper section 6.4). Maps the header-less snapshot metadata.csv and the timelapse_info.json written per print job.",
+  "version": "1.0",
+  "asset": {
+    "asset_type": "external physical sensor",
+    "manufacturer": "OctoPrint community",
+    "model": "Octolapse 0.4.x snapshot camera",
+    "monitoring_interface": "OctoPrint plugin"
+  },
+  "match": {
+    "timeseries": {
+      "file_name": "regex:(^|/)metadata\\.(csv|xls)$",
+      "column_count": [
+        12
+      ]
+    },
+    "config": {
+      "file_name": "regex:(^|/)timelapse_info\\.json$"
+    },
+    "image": {
+      "file_name": "regex:\\d{6}\\.jpe?g$"
+    }
+  },
+  "machine_config": {
+    "offsets": {},
+    "calibration": {}
+  },
+  "mappings": {
+    "timeseries": {
+      "__time__": {
+        "source": [
+          "col_2"
+        ],
+        "unit": "epoch_s",
+        "resample": false,
+        "_comment": "snapshots are events (one per layer), not a sampled signal: keep them unresampled"
+      },
+      "col_0": "sensor.snapshot_index",
+      "col_1": "sensor.snapshot_file",
+      "col_3": "sensor.layer",
+      "col_4": {
+        "target": "sensor.layer_height",
+        "unit": "mm"
+      },
+      "col_5": {
+        "target": "sensor.position_x",
+        "unit": "mm"
+      },
+      "col_6": {
+        "target": "sensor.position_y",
+        "unit": "mm"
+      },
+      "col_7": {
+        "target": "sensor.position_z",
+        "unit": "mm"
+      },
+      "col_8": {
+        "target": "sensor.extruder_position",
+        "unit": "mm"
+      },
+      "col_9": {
+        "target": "sensor.feedrate",
+        "unit": "mm/min"
+      }
+    },
+    "config": {
+      "print_start_time": {
+        "target": "job.start_time",
+        "transform": "epoch_to_iso"
+      },
+      "print_end_time": {
+        "target": "job.end_time",
+        "transform": "epoch_to_iso"
+      },
+      "print_end_state": "job.end_state",
+      "print_file_name": "job.gcode_file_name"
+    },
+    "image": {
+      "image_width": "image.width",
+      "image_height": "image.height",
+      "image_format": "image.format",
+      "frame_index": "image.frame_index"
+    }
+  }
+}
